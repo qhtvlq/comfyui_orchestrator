@@ -24,7 +24,7 @@ swapping (`/api/ps` → unload → `/free` → verify with `nvidia-smi`).
 
 ```bash
 cd ComfyUI_Orchestrator
-pip install -r requirements.txt        # fastapi uvicorn httpx websockets Pillow python-multipart
+pip install -r requirements.txt        # everything pip can install
 cp config.example.json config.json     # then edit paths/models, or use the Settings tab
 ./run.sh                               # → http://127.0.0.1:8777
 ```
@@ -35,7 +35,7 @@ Settings tab) — URLs, models, review thresholds, etc.
 
 ## Setup details
 
-* **Python 3.10+, Linux** (only tested there). Optional features: `pip install -r requirements-optional.txt`.
+* **Python 3.10+, Linux** (only tested there). `requirements.txt` includes faster-whisper and demucs (which pulls in torch, a multi-GB download).
 * **GPU:** developed on a single 32 GB card (RTX 5090). Smaller cards need smaller model variants; the planner
   (27B vision model) plus a video model are never loaded at the same time.
 * **Ollama models:** pull or import a *vision-capable* planner (see "Vision setup note" under The models) and set

@@ -4,3 +4,11 @@ httpx
 websockets
 Pillow
 python-multipart
+# Audio analysis: beats, onsets, energy curve (orchestrator/audio_features.py, listener.py)
+numpy
+scipy
+librosa
+# Transcription of audio you supply
+faster-whisper
+# Vocal separation for songs (pulls in torch; see README if you already have a GPU-specific torch)
+demucs

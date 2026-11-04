@@ -1,9 +1,0 @@
-# Optional features. Install only what you use (all tested on Linux, Python 3.10+).
-# Audio analysis: beats, onsets, energy curve (orchestrator/audio_features.py, listener.py)
-librosa
-numpy
-scipy
-# Transcription of audio you supply (run it in the venv that whisper_python points to)
-faster-whisper
-# Vocal separation for songs (also needs torch + torchaudio)
-demucs

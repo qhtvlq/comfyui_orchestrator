@@ -13,7 +13,7 @@ especially for commercial work. It is a starting point, not legal advice.
 | uvicorn, httpx, websockets | BSD-3-Clause | server, HTTP client, ComfyUI websocket |
 | Pillow | MIT-CMU | image handling |
 | python-multipart | Apache-2.0 | uploads |
-| librosa (optional) | ISC | beats / onsets / energy |
+| librosa | ISC | beats / onsets / energy |
 | scipy (optional) | BSD-3-Clause | signal processing |
 | faster-whisper, demucs (optional) | check the package metadata | transcription, vocal separation |
 | transformers 4.57, huggingface_hub, tokenizers (TTS only) | Apache-2.0 | private copy used by the TTS worker |

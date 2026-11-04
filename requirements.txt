@@ -4,6 +4,10 @@ httpx
 websockets
 Pillow
 python-multipart
+psutil
+rapidfuzz
+opencv-python-headless
+soundfile
 # Audio analysis: beats, onsets, energy curve (orchestrator/audio_features.py, listener.py)
 numpy
 scipy

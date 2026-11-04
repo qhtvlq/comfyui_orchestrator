@@ -10,5 +10,8 @@ scipy
 librosa
 # Transcription of audio you supply
 faster-whisper
-# Vocal separation for songs (pulls in torch; see README if you already have a GPU-specific torch)
+# Vocal separation for songs. The app imports torch and torchaudio directly (listener.py), so list them explicitly.
+# Already have a GPU-specific torch (e.g. for an RTX 50-series card)? Install that first, per pytorch.org.
+torch
+torchaudio
 demucs

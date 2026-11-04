@@ -58,7 +58,7 @@ Settings tab) — URLs, models, review thresholds, etc.
    Every shot has: kind (`video` / `lipsync` / `image`), duration, a keyframe prompt, a motion prompt,
    reference images and (for audio-led shots) an audio range. Edit anything by hand — or just tell the planner.
 3. Say "looks good, generate" (or press **Generate**). The status bar shows the phase:
-   `planner` → `rendering` → `reviewing` → … Each attempt, its reviewer score and the issues found are kept per
+   `planner` → `rendering` → (`reviewing`, only if automatic review is on) → … Each attempt, its reviewer score and the issues found are kept per
    shot; click an attempt to choose it as the final one. Shots that never reached the score threshold within
    the attempt budget are flagged ⚑ and keep their best attempt.
 4. When all shots are done the final cut is assembled automatically (button **Assemble final** to redo it).
@@ -77,6 +77,11 @@ conditioning (`flux2_klein_edit1/2/3`) plus an automatic preamble ("image 1 show
 image, pick a different attempt, or regenerate it — which re-renders every shot built on it.
 
 ## The critic (how results are checked)
+
+> **Off by default.** Automatic review (`auto_review` in `config.json`, or **Settings → Critic → Review results
+> automatically**) is disabled out of the box: shots render once and are marked done, with no vision-model check and no
+> re-rendering. Turn it on if you want the checks below to run on every keyframe and clip; it is slower and keeps the
+> vision model busy between renders.
 
 The vision model acts as a **skeptical QA reviewer** with many narrow checks; every check is one model call that returns
 the same JSON (`description`, `inventory`, `findings[]` with item/expected/observed/**location**/severity, `verdict`,

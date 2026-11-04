@@ -32,7 +32,7 @@ class Config:
     auto_answer_s: int = 120            # when the assistant asks you something and you do not reply for this many seconds, it goes ahead with its own recommendation (0 = never)
     auto_gates: list = field(default_factory=lambda: ["brief", "script", "voices", "style", "references", "keyframes"])   # decisions the same timer makes for you ("review" is not in the list: the finished film is yours to approve)
     auto_answer_max: int = 3            # at most this many automatic replies in a row (resets when you speak)
-    auto_review: bool = True
+    auto_review: bool = False           # OFF by default: when on, Qwen (vision) looks at every keyframe / clip and the shot is re-rendered until it passes (up to max_attempts). Turn on in Settings → Critic.
     style_variants: int = 3             # each style sample is drawn this many times (same prompt, different seeds) and Qwen picks the best take to show (1 = draw once)
     style_attempts: int = 2             # style samples: drawn once; a second try only for a sample that leaves out part of the scene (flaws are flagged, not redrawn: they are for choosing a look)
     max_attempts: int = 4               # generations per shot per stage (1 original + 3 revisions), then best-of + needs_review

@@ -10,7 +10,7 @@
   "runner_ctx": 8192,
   "auto_answer_s": 120,
   "auto_answer_max": 3,
-  "auto_review": true,
+  "auto_review": false,
   "max_attempts": 4,
   "min_score": 7,
   "review_frames": 4,

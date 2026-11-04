@@ -13,7 +13,7 @@ the file by its exact name. The filenames must match exactly, because the bundle
 | Model | Needed? | Notes |
 |---|---|---|
 | `qwen3.8-27b-vl:q5kxl` | **Required** | Planner and reviewer. Must be vision-capable. Follow the "Vision setup note" in the main README (GGUF + `mmproj`). mmproj: https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/mmproj-F16.gguf |
-| `qwen3.8-27b` GGUF (`Qwen3.8-27B-UD-Q5_K_XL.gguf`) | **Required** | The weights the `mmproj` pairs with. Link needed. |
+| `qwen3.8-27b` GGUF (`Qwen3.8-27B-UD-Q5_K_XL.gguf`) | **Required** | The weights the `mmproj` pairs with. https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/main/Qwen3.8-27B-UD-Q5_K_XL.gguf |
 | `llama3.1:latest` | Optional | Small helper model. `ollama pull llama3.1` |
 | `hf.co/TheDrummer/Cydonia-24B-v4.3-GGUF:Q5_K_M` | Optional | Writer for the Script stage. `ollama pull hf.co/TheDrummer/Cydonia-24B-v4.3-GGUF:Q5_K_M` |
 

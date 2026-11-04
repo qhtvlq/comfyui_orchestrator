@@ -20,6 +20,24 @@ orchestrating **Ollama** (a big multimodal LLM) and **ComfyUI** (image / video /
 Everything runs on your machine. Only one "heavy" thing is on the GPU at a time, and the app does the
 swapping (`/api/ps` → unload → `/free` → verify with `nvidia-smi`).
 
+## Prerequisites
+
+> **Only tested on Linux.** It may not work on Windows or macOS.
+
+`pip install -r requirements.txt` installs the Python libraries only. You also need:
+
+- **Python 3.10+**
+- **Ollama** running on port 11434, with a vision-capable planner model pulled
+- **ComfyUI** running on port 8188, with its model files and the LTX 2.5 / MiniMax H3 custom nodes
+- **ffmpeg** and **ffprobe** (for example `sudo apt install ffmpeg`)
+- **A strong NVIDIA GPU** (developed on a 32 GB RTX 5090; smaller cards need smaller model variants)
+- **`config.json`**, copied from `config.example.json` with the paths changed to yours
+- Optional: **Blender** (choreographed motion only) and the text-to-speech setup below
+
+Notes: `requirements.txt` includes `demucs`, which pulls in torch (a multi-GB download and it can replace a
+GPU-specific torch you already have). Transcription runs with the Python at `whisper_python` in `config.json`,
+so that environment needs `faster-whisper` installed.
+
 ## Run
 
 ```bash
@@ -35,7 +53,7 @@ Settings tab) — URLs, models, review thresholds, etc.
 
 ## Setup details
 
-* **Python 3.10+, Linux** (only tested there). `requirements.txt` includes faster-whisper and demucs (which pulls in torch, a multi-GB download).
+* **Python 3.10+, Linux** (only tested on Linux). `requirements.txt` includes faster-whisper and demucs (which pulls in torch, a multi-GB download).
 * **GPU:** developed on a single 32 GB card (RTX 5090). Smaller cards need smaller model variants; the planner
   (27B vision model) plus a video model are never loaded at the same time.
 * **Ollama models:** pull or import a *vision-capable* planner (see "Vision setup note" under The models) and set

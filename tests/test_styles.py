@@ -672,3 +672,16 @@ def test_the_choose_style_tool_records_the_choice_and_queues_the_pick():
     assert pl.run_tool(p, "choose_style", {"sample_id": "nope"})[0].startswith("error: no style sample")
     p.data["workflow"] = "gated"
     assert "st1 = Clinical Grain" in Planner._style_list(p) and "choose_style" in [t["function"]["name"] for t in Planner.tools_for(p)]
+
+
+def test_fill_words_builds_prefix_from_tags_when_blank():
+    sp = styles.fill_words({"name": "x", "description": "d", "style_tags": ["oil painting", "impasto", "warm light"], "prefix": " ", "suffix": ""})
+    assert sp["prefix"].startswith("oil painting") and sp["words_from_tags"]
+    kept = {"prefix": "a", "suffix": "", "style_tags": ["t"]}
+    assert styles.fill_words(kept)["prefix"] == "a"
+
+
+def test_too_similar_flags_same_words_only():
+    a = {"prefix": "oil painting, visible brushstrokes", "suffix": "canvas texture"}
+    assert styles.too_similar(a, {"prefix": "Oil painting, visible brushstrokes", "suffix": "canvas texture"})
+    assert not styles.too_similar(a, {"prefix": "cel shaded anime, bold outlines", "suffix": "flat colour"})

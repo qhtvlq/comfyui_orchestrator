@@ -182,21 +182,70 @@ def _act(app: "App", msg: str) -> None:
 async def pick_scene(app: "App", p: Project) -> str:
     assets = user_images(p)
     extra = ("\n\nThe user also uploaded these pictures (name and note only): \n" + _asset_lines(assets[:6]) + "\nIf one of them shows the main item of the project (a product, a character), build the scene around that item.") if assets else ""
-    j = await _ask(app, "From a project brief pick ONE representative scene that shows the world, a subject and some action or mood. All style samples will depict exactly this scene. Answer in JSON.",
+    j = await _ask(app, "From a project brief pick ONE representative scene that shows the world, a subject and some action or mood. All style samples will depict exactly this scene. "
+                        "Describe only WHAT is in the picture (subject, setting, action, time of day). Use NO style words: no medium or technique (photorealistic, painting, anime, 3D, cinematic), no film grain, "
+                        "era look, colour palette or lighting treatment, even if the brief asks for them: the look is chosen separately and must be free to differ for every sample. Answer in JSON.",
                    brief_as_text(p) + extra, SCENE_SCHEMA, 0.5)
     return j["scene"].strip()
 
 
+def _style_words(s: dict) -> set[str]:
+    return set(re.findall(r"[a-z0-9']+", f"{s.get('prefix', '')} {s.get('suffix', '')}".lower()))
+
+
+def fill_words(spec: dict) -> dict:
+    """A style with no prefix and no suffix would render as the bare scene (and look like every other such style): build the words from its tags, then its description."""
+    if (spec.get("prefix") or "").strip() or (spec.get("suffix") or "").strip():
+        return spec
+    tags = [t.strip() for t in spec.get("style_tags", []) if t and t.strip()]
+    spec["prefix"] = ", ".join(tags[:5]) if tags else (spec.get("description") or "").strip().rstrip(".")
+    spec["suffix"] = ", ".join(tags[5:9])
+    spec["words_from_tags"] = True
+    return spec
+
+
+def too_similar(a: dict, b: dict, limit: float = 0.7) -> bool:
+    """Two styles whose words overlap this much (Jaccard) would give practically the same picture."""
+    wa, wb = _style_words(a), _style_words(b)
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= limit
+
+
 async def propose_styles(app: "App", p: Project, n: int, note: str = "", avoid: list[str] | None = None) -> list[dict]:
-    """Free style options: n CLEARLY DIFFERENT looks that fit the brief (used when there is no style reference, or when the user asks for other styles instead of recreating their reference)."""
-    user = (f"Project brief:\n{brief_as_text(p)}\n\nRepresentative scene (all samples depict it):\n{p.data['styles']['scene']}\n\n"
+    """Free style options: n CLEARLY DIFFERENT looks that fit the brief (used when there is no style reference, or when the user asks for other styles instead of recreating their reference).
+    Styles with blank words are repaired from their tags; near-duplicates are dropped and asked for again (once)."""
+    base = (f"Project brief:\n{brief_as_text(p)}\n\nRepresentative scene (all samples depict it):\n{p.data['styles']['scene']}\n\n"
             f"Propose exactly {n} CLEARLY DIFFERENT visual styles (for example photoreal, painterly, anime, stylized 3D, graphic illustration — whichever fit the brief; honour the brief's "
-            f"tone, audience and 'avoid' list)." + (f"\nUser note for this set: {note}" if note else "") + (f"\nDo not repeat these earlier styles: {', '.join(avoid)}" if avoid else ""))
-    j = await _ask(app, "You are an art director proposing style options for an AI film. Each style needs a name, a one-line description and prompt words that carry the style. " + STYLE_ONLY_RULE + " Answer in JSON.",
-                   user, STYLES_SCHEMA, 0.8)
-    out = [s for s in j["styles"] if s.get("name") and s.get("prefix") is not None][:n]
+            f"tone, audience and 'avoid' list). The scene is only a sample subject: do not copy its look into every style. EVERY style must have a non-empty prefix and suffix, and the prefix/suffix words "
+            f"of any two styles must be clearly different (a different medium and rendering, not the same words reshuffled)." + (f"\nUser note for this set: {note}" if note else ""))
+    system = "You are an art director proposing style options for an AI film. Each style needs a name, a one-line description and prompt words that carry the style. " + STYLE_ONLY_RULE + " Answer in JSON."
+    out: list[dict] = []
+    skip = list(avoid or [])
+    for attempt in range(2):
+        want = n - len(out)
+        user = base if not out else base.replace(f"exactly {n}", f"exactly {want}") + "\nKeep these already accepted styles in mind and make the new ones different from them: " + "; ".join(f"{x['name']} ({x['description']})" for x in out)
+        if skip:
+            user += f"\nDo not repeat these earlier styles: {', '.join(skip)}"
+        j = await _ask(app, system, user, STYLES_SCHEMA, 0.8)
+        app.log(f"style proposals (try {attempt + 1}): " + json.dumps([{k: x.get(k) for k in ("name", "prefix", "suffix")} for x in j.get("styles", [])])[:1500], "info")
+        for x in j.get("styles", []):
+            if not x.get("name"):
+                continue
+            blank = not ((x.get("prefix") or "").strip() or (x.get("suffix") or "").strip())
+            if blank:
+                app.log(f"style '{x['name']}' came back with no prefix/suffix; building the words from its tags", "warn")
+            x = fill_words(x)
+            if not (x.get("prefix") or "").strip():
+                continue
+            if any(too_similar(x, o) for o in out):
+                app.log(f"style '{x['name']}' dropped: its words are nearly the same as an earlier style", "warn")
+                continue
+            out.append(x)
+            skip.append(x["name"])
+        if len(out) >= n:
+            break
+    out = out[:n]
     if len(out) < 3:
-        raise RuntimeError(f"the model proposed only {len(out)} usable styles")
+        raise RuntimeError(f"the model proposed only {len(out)} usable, distinct styles")
     return out
 
 
@@ -227,7 +276,7 @@ async def propose_attempts(app: "App", p: Project, n: int, note: str, ana: dict)
             f"rendering and material qualities (surface, texture, grain, finish); attempt 3 stresses lighting, colour grade and camera; attempt 4 (if asked) a looser reading in the terms an image model "
             f"knows best (named media, film stock, render engines, photographic terms). Name each 'Attempt N' plus 2-3 words." + (f"\nUser note for this set: {note}" if note else ""))
     j = await _ask(app, "You are an art director and prompt engineer recreating a reference look with AI image models. " + STYLE_ONLY_RULE + " Answer in JSON.", user, STYLES_SCHEMA, 0.6, _encoded(app, p, style_refs(p)))
-    out = [x for x in j["styles"] if x.get("name") and x.get("prefix") is not None][:n]
+    out = [fill_words(x) for x in j["styles"] if x.get("name")][:n]
     if not out:
         raise RuntimeError("no usable attempts were proposed")
     for x in out:                                  # every attempt keeps the reference's own category / medium (the look must not drift to another family)
@@ -254,6 +303,33 @@ async def attempt_models(app: "App", p: Project, attrs: dict, n: int) -> list[st
     except Exception as e:  # noqa: BLE001 - the router then picks for each
         app.log(f"style attempts: could not rank models ({e})", "warn")
         return [None] * n
+
+
+def _combo(sample_or_dec: dict) -> tuple:
+    return (sample_or_dec.get("model"), tuple(sorted(l.get("id") or l.get("name") for l in sample_or_dec.get("loras") or [])))
+
+
+async def _diversify(app: "App", p: Project, attrs: dict, sp: dict, dec: dict, done: list[dict]) -> dict:
+    """Free style options must not share the same model AND LoRAs with an earlier one (they would look alike whatever the words say): take the next-best model not used yet;
+    if every model is taken, keep it (the distinct style words must carry the difference)."""
+    used_models = {d.get("model") for d in done}
+    if dec.get("model") not in used_models:
+        return dec
+    if _combo(dec) not in {_combo(d) for d in done}:
+        return dec                                                              # same model but different LoRAs: different enough
+    try:
+        from .vram import gpu_usage
+        r = app.router.registry()
+        g = await gpu_usage()
+        cands, _ = app.router.filter_candidates(r, attrs, (g["total_mb"] / 1024) if g else 32.0)
+        for x in app.router.rank(cands, attrs, r):
+            if x["id"] not in used_models:
+                app.log(f"style '{sp['name']}': model {dec.get('model')} already used by another style; trying {x['id']}", "info")
+                return await app.router.decide(p, attrs, sp["description"], force_model=x["id"], persist=False)
+    except Exception as e:  # noqa: BLE001
+        app.log(f"style diversity: could not pick another model ({e})", "warn")
+    app.log(f"style '{sp['name']}': same model and LoRAs as another style and no other model is available; only its words will set it apart", "warn")
+    return dec
 
 
 async def interpret_feedback(app: "App", p: Project, sample: dict, text: str) -> dict:
@@ -688,6 +764,8 @@ async def initial_round(app: "App", p: Project, n: int = 4, note: str = "", emit
         force = forced[idx] if idx < len(forced) else None
         _act(app, f"choosing the image model and LoRAs for style {idx + 1} of {len(specs_in)}")
         dec = await app.router.decide(p, attrs, sp["description"], force_model=force, persist=False)
+        if mode == "none":
+            dec = await _diversify(app, p, attrs, sp, dec, specs)
         if mode == "recipe" and force and dec.get("model") == force:
             apply_source_recipe(dec, ana["source"], matched)                           # the reference's own LoRAs and sampler settings
         elif mode == "attempts" and matched.get("loras"):                              # the reference's LoRAs, where one exists here for this attempt's model family

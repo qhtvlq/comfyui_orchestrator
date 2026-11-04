@@ -1,0 +1,6 @@
+Stage: STORYBOARD (text only, no images).
+Question: is each shot description concrete enough to render — ONE subject, ONE action, ONE camera setup?
+Shot list:
+{shot_list}
+{extra_context}
+Flag every shot that is vague ("something dramatic happens"), contains several sequential actions that would need cuts, mixes several camera setups, or has a keyframe prompt that does not describe a single still frame. In `inventory` give {"shots_checked": N, "shots_unclear": M}. Finding: item = the problem, expected = what a renderable shot needs, observed = what the shot says, location = shot id. Multi-action or vague shots are critical; slightly wordy ones minor. `fix` = how to split or sharpen them.

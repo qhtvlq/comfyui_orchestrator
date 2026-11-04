@@ -1,0 +1,7 @@
+{
+  "checks": ["kf_technical"],
+  "defect": "bones, crutches and suitcases pile up incoherently and fuse into each other and into the seats; limbs and props merge",
+  "item": "crutches",
+  "location_hint": ["crutches", "bones", "luggage", "seats", "foreground", "left", "right"],
+  "note": "originally filed in good/ as Midnight_Bon_s05; matches the prompt but is too chaotic to count as a clean example"
+}

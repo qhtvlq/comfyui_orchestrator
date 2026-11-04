@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "cartoon raccoon has two striped tails, one on each side of its body",
+  "item": "tail",
+  "location_hint": [
+    "tail",
+    "left",
+    "right",
+    "behind",
+    "side",
+    "body"
+  ],
+  "found_by": "new critic on a 'good' image the old reviewer had passed; confirmed by eye"
+}

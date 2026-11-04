@@ -1,0 +1,68 @@
+{
+  "mode": "t2i",
+  "family": "ideogram4",
+  "description": "Ideogram 4: posters, title cards, logos and anything with READABLE TEXT. The prompt is a structured JSON document.",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ],
+      [
+        "13",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ],
+      [
+        "13",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "14",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "13",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "12",
+        "cfg"
+      ]
+    ]
+  },
+  "lora": null,
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 20,
+    "cfg": 7.0
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "ideogram4_nvfp4_mixed",
+  "text_capable": true,
+  "name": "ideogram4_t2i_nvfp4",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

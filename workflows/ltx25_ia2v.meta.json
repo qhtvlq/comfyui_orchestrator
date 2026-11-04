@@ -1,0 +1,87 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 image + audio to video (lip-sync)",
+  "stage": "video",
+  "kind": "video",
+  "family": "ltx25",
+  "lipsync": true,
+  "description": "Makes the character in the keyframe speak/sing the supplied audio segment (lip-sync). Use ONLY for shots whose audio_start/audio_end point into the user's audio file and a face is visible. The prompt should describe the performance, expression, gestures and camera \u2014 the audio drives the mouth.",
+  "params": {
+    "prompt": [
+      [
+        "398:376",
+        "value"
+      ]
+    ],
+    "image": [
+      [
+        "395",
+        "image"
+      ]
+    ],
+    "audio": [
+      [
+        "900",
+        "audio"
+      ]
+    ],
+    "width": [
+      [
+        "398:372",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "398:360",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "398:362",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "398:361",
+        "value"
+      ]
+    ],
+    "audio_start": [
+      [
+        "901",
+        "start_index"
+      ]
+    ],
+    "seed": [
+      [
+        "398:339",
+        "noise_seed"
+      ]
+    ],
+    "negative": [
+      [
+        "398:373",
+        "text"
+      ]
+    ]
+  },
+  "negative_base": "pc game, console game, video game, cartoon, childish, ugly",
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 2,
+    "max_seconds": 12
+  },
+  "output": "75",
+  "needs": [
+    "image",
+    "audio"
+  ],
+  "name": "ltx25_ia2v"
+}

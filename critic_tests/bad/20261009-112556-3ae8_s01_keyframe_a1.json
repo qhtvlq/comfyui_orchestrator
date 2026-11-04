@@ -1,0 +1,10 @@
+{
+  "check": "kf_anatomy",
+  "defect": "The bowl has cereal in it.  ",
+  "item": "",
+  "location_hint": [],
+  "shot_description": "Mom greets her son at the breakfast table and asks what he wants for breakfast.",
+  "prompt": "Mom and Son sit across from each other at the kitchen breakfast table, Mom mid-smile with one hand raised in a cheerful gesture, Son looking down at his empty cereal bowl, warm morning light, medium two-shot.",
+  "source": "20261009-112556-3ae8/shots/s01/keyframe_a1.png",
+  "added_by": "human"
+}

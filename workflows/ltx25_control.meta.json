@@ -1,0 +1,91 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 motion-guided render (Union Control IC-LoRA: follows the motion of a guide clip)",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "ltx25",
+  "description": "Renders a clip that follows the MOTION of a guide clip (edges of each guide frame steer the structure) starting from a given first image. Used by the guided long-shot mode, never picked for ordinary shots.",
+  "params": {
+    "control": [
+      [
+        "video",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "start",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "pos",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "neg",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "noise",
+        "noise_seed"
+      ]
+    ],
+    "lora_strength": [
+      [
+        "lora",
+        "strength_model"
+      ]
+    ],
+    "canny_low": [
+      [
+        "canny",
+        "low_threshold"
+      ]
+    ],
+    "canny_high": [
+      [
+        "canny",
+        "high_threshold"
+      ]
+    ],
+    "width": [
+      [
+        "resize",
+        "resize_type.width"
+      ],
+      [
+        "start_resize",
+        "resize_type.width"
+      ]
+    ],
+    "height": [
+      [
+        "resize",
+        "resize_type.height"
+      ],
+      [
+        "start_resize",
+        "resize_type.height"
+      ]
+    ]
+  },
+  "defaults": {
+    "lora_strength": 1.0,
+    "canny_low": 92,
+    "canny_high": 200,
+    "width": 1280,
+    "height": 704
+  },
+  "output": "out",
+  "needs": [
+    "control",
+    "image"
+  ],
+  "ltx_version": "2.5",
+  "name": "ltx25_control"
+}

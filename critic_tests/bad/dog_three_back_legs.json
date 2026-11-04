@@ -1,0 +1,7 @@
+{
+  "checks": ["kf_anatomy"],
+  "defect": "golden retriever has three back legs (an extra hind leg)",
+  "item": "leg",
+  "location_hint": ["leg", "back", "hind", "rear", "right"],
+  "note": "originally filed in good/ as dog_park_clean; the extra hind leg is easy to miss"
+}

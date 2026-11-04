@@ -1,0 +1,72 @@
+{
+  "mode": "t2i",
+  "family": "qwen_image",
+  "description": "Qwen Image 2512 text-to-image: strong prompt following and text rendering, photoreal to illustration; 50 steps with CFG and a real negative prompt (or 4 steps with the Lightning LoRA for drafts).",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "8",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "8",
+        "cfg"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1664,
+    "height": 928,
+    "steps": 50,
+    "cfg": 4.0
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "qwen_image_2512_fp8_e4m3fn",
+  "negative_base": "\u4f4e\u5206\u8fa8\u7387\uff0c\u4f4e\u753b\u8d28\uff0c\u80a2\u4f53\u7578\u5f62\uff0c\u624b\u6307\u7578\u5f62\uff0c\u753b\u9762\u8fc7\u9971\u548c\uff0c\u8721\u50cf\u611f\uff0c\u4eba\u8138\u65e0\u7ec6\u8282\uff0c\u8fc7\u5ea6\u5149\u6ed1\uff0c\u753b\u9762\u5177\u6709AI\u611f\u3002\u6784\u56fe\u6df7\u4e71\u3002\u6587\u5b57\u6a21\u7cca\uff0c\u626d\u66f2",
+  "name": "qwen_image_2512_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

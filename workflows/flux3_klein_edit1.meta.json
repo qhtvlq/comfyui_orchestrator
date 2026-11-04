@@ -1,0 +1,65 @@
+{
+  "title": "Flux 3 Klein \u2014 image edit (1 reference)",
+  "stage": "keyframe",
+  "kind": "image",
+  "mode": "edit",
+  "family": "flux3_klein",
+  "name": "flux3_klein_edit1",
+  "model_id": "flux3-image-klein-bf16",
+  "ref_style": "flux3",
+  "description": "Flux 3 image Klein drawing a new image from reference image(s). Name each reference as <ref_image_0>, <ref_image_1>... in the prompt, and write the prompt as a full description of the finished picture. 50 steps: slow.",
+  "params": {
+    "prompt": [
+      [
+        "4",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "44",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "44",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "7",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "7",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "7",
+        "cfg"
+      ]
+    ],
+    "ref1": [
+      [
+        "500",
+        "image"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 50,
+    "cfg": 3.5
+  },
+  "min_refs": 1,
+  "max_refs": 1,
+  "output": "9",
+  "params_note": "bindings: param -> [[node, input]]"
+}

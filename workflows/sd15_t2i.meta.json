@@ -1,0 +1,95 @@
+{
+  "mode": "t2i",
+  "family": "sd15",
+  "description": "SD 1.5-class checkpoint text-to-image (low priority).",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "8",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "8",
+        "cfg"
+      ]
+    ],
+    "sampler": [
+      [
+        "8",
+        "sampler_name"
+      ]
+    ],
+    "scheduler": [
+      [
+        "8",
+        "scheduler"
+      ]
+    ],
+    "ckpt": [
+      [
+        "1",
+        "ckpt_name"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": [
+      "1",
+      1
+    ]
+  },
+  "defaults": {
+    "width": 768,
+    "height": 512,
+    "steps": 25,
+    "cfg": 7.0,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras"
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "generic": true,
+  "model_param": "ckpt",
+  "name": "sd15_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

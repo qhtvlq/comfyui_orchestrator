@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "neon shop signs contain garbled, unreadable letters",
+  "item": "text",
+  "location_hint": [
+    "sign",
+    "neon",
+    "building",
+    "left",
+    "right",
+    "storefront"
+  ],
+  "found_by": "human review of a pipeline output the old critic passed"
+}

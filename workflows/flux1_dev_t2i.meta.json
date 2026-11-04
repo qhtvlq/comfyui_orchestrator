@@ -1,0 +1,65 @@
+{
+  "mode": "t2i",
+  "family": "flux1",
+  "description": "Flux 1 dev text-to-image: strong prompt following and the largest LoRA ecosystem here (anime, ink, relief, dream, illustration).",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "8",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "11",
+        "guidance"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 20,
+    "guidance": 3.5
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "flux1-dev",
+  "name": "flux1_dev_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

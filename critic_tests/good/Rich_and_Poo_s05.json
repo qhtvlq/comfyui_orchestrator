@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "High aerial night view of a vast rain-soaked city plaza, one tiny lone figure in a raincoat standing alone in the center of the empty space, surrounded by towering blocks of buildings with glowing magenta cyan and amber neon windows, wet streets forming a glowing grid of reflected light, heavy rain, teal and magenta color grade, overwhelming scale, cinematic mood, vertical 9:16",
+  "shot_description": "High aerial night view of a vast rain-soaked city plaza, one tiny lone figure in a raincoat standing alone in the center of the empty space, surrounded by towering blocks of buildings with glowing mag",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

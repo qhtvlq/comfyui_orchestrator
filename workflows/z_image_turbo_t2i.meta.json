@@ -1,0 +1,65 @@
+{
+  "mode": "t2i",
+  "family": "z_image",
+  "description": "Z-Image Turbo text-to-image (fast, photoreal, legible text).",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "8",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "8",
+        "cfg"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "2",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 8,
+    "cfg": 1.0
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "z_image_turbo_bf16",
+  "name": "z_image_turbo_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

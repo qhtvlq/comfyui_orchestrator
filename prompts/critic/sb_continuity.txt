@@ -1,0 +1,9 @@
+Stage: STORYBOARD (text only, no images).
+Question: do characters, locations and props stay consistent across shots? Flag any shot that contradicts an earlier one.
+Declared characters / locations / props (the canonical descriptions):
+{entities}
+
+Shot list:
+{shot_list}
+{extra_context}
+Compare each shot with the canonical descriptions and with earlier shots: clothing, appearance, location layout, time of day and weather, prop state (e.g. an object that is destroyed then intact again), and who is present. Anything a shot contradicts, or a recurring element that is NOT declared as an entity although it appears in 2+ shots, is a finding (location = shot id). Contradictions are critical; undeclared recurring elements are minor. `fix` = the concrete edit (which shot, what to change).

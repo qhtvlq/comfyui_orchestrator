@@ -1,0 +1,661 @@
+{
+ "_about": "The video LoRAs the planner (Qwen) knows about. route: modifier = applied while a clip is generated (shot.video_loras); v2v = takes a finished clip and makes a changed version (the fix_clip tool); none = not usable. Edit the use_when / avoid_when text to change how Qwen chooses. Availability (file installed, matches the video model) is checked live. experimental_on: LTX versions where a LoRA made for another version may be tried (only when the 'Try LoRAs made for LTX 2.3' setting is on).",
+ "loras": [
+  {
+   "id": "exploded_view",
+   "file": "ltx-2.5-xpldv_v5-lora.safetensors",
+   "name": "XPLDV Exploded View",
+   "ltx": "2.5",
+   "route": "modifier",
+   "category": "effect",
+   "summary": "Animates a still image of an OBJECT into an exploded view: the outer parts separate and move outward to reveal the internal components, then settle into a spaced, layered arrangement.",
+   "use_when": [
+    "the shot is a product / machine / vehicle / building / device and the user wants it taken apart, a cutaway, a 'how it is built' reveal",
+    "product showcases, technical explainers"
+   ],
+   "avoid_when": [
+    "people, animals, characters, landscapes or ordinary story shots",
+    "anything that is not a single clear object in the keyframe"
+   ],
+   "strength": {
+    "default": 0.5,
+    "min": 0.4,
+    "max": 0.75
+   },
+   "trigger": "",
+   "prompt_hint": "Start the motion prompt with '<the object> separates into an ordered exploded view.' Then name the outer parts that move, the internal components they reveal, the final layered arrangement, the camera move (slow orbit or pull-back) and say the lighting stays consistent. One paragraph, one continuous shot. Keyframe: the whole object, clear, three-quarter view. Strength 0.5; 0.75 separates more but can repeat or simplify parts. No negative prompt.",
+   "verified": true,
+   "note": "model card: DigitalByte/LTX-2.5-Exploded-View-XPLDV",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "bts_movie_set",
+   "file": "BTSMovieSet_LTX25_v1.safetensors",
+   "name": "BTS Movie Set",
+   "ltx": "2.5",
+   "route": "modifier",
+   "category": "style",
+   "summary": "Makes behind-the-scenes film-production imagery: camera rigs, cranes, dolly tracks, studio lights, green/blue screens, practical sets and working crews.",
+   "use_when": [
+    "the user wants a behind-the-scenes / making-of look, a film set, a stunt being filmed, or the story is about film-making"
+   ],
+   "avoid_when": [
+    "normal in-world scenes: it puts crews, lights and rigs INTO the frame"
+   ],
+   "strength": {
+    "default": 0.8,
+    "min": 0.5,
+    "max": 1.0
+   },
+   "trigger": "btssetstyle",
+   "prompt_hint": "Include the trigger word btssetstyle in the prompt. For i2v describe the motion you want while keeping the keyframe's composition; mention the crew activity and equipment.",
+   "verified": true,
+   "note": "model card: SOLRICKS/LTX-2.5-BTS-Movie-Set",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "slow_motion",
+   "file": "ltx-2.5-22b-lora-slow-motion-control-1.0.safetensors",
+   "name": "Slow Motion Control",
+   "ltx": "2.5",
+   "route": "modifier",
+   "category": "motion",
+   "summary": "Slows the action INSIDE the scene (not playback speed) while the clip keeps its frame rate and length: splashes, impacts, spinning objects, cloth, hair, falling liquid.",
+   "use_when": [
+    "the user asks for slow motion / a slowed impact / a dramatic moment stretched out",
+    "a shot whose key moment is fast (splash, punch, shatter, jump)"
+   ],
+   "avoid_when": [
+    "calm shots that are already slow",
+    "dialogue or lip-sync shots",
+    "when the user only wants a slower edit (change the duration instead)"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.5,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Write the motion prompt as the fast event and say it happens in slow motion; describe the detail that becomes visible (droplets, hair strands, debris).",
+   "verified": false,
+   "note": "no model card found; strength is a starting point",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "cinemagraph",
+   "file": "ltx-2.5-22b-lora-cinemagraph-0.9.safetensors",
+   "name": "Cinemagraph",
+   "ltx": "2.5",
+   "route": "modifier",
+   "category": "effect",
+   "summary": "Turns a still into a smooth cinemagraph: only chosen elements move (water, flames, smoke, light, foliage) and everything else stays frozen; designed to loop.",
+   "use_when": [
+    "the user asks for a cinemagraph, a living photo, an animated wallpaper, a looping ambient background",
+    "a calm establishing shot where only the environment should move"
+   ],
+   "avoid_when": [
+    "shots where characters act or the camera moves",
+    "story beats that need action"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.5,
+    "max": 1.3
+   },
+   "trigger": "",
+   "prompt_hint": "Name exactly which elements move and how (the waterfall flows, the candle flame flickers) and say the rest of the frame stays perfectly still. Static camera.",
+   "verified": false,
+   "note": "no model card found; strength is a starting point",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "colorization",
+   "file": "ltx-2.5-22b-ic-lora-colorization-0.9.safetensors",
+   "name": "IC-LoRA Colorization",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "restoration",
+   "summary": "Adds natural colour to black-and-white, monochrome or faded video while keeping identity, framing, motion and geometry.",
+   "use_when": [
+    "a clip (usually the user's own footage) is black-and-white or faded and should be in colour",
+    "the user asks to colourize a clip"
+   ],
+   "avoid_when": [
+    "black-and-white that the user WANTS (a noir look)",
+    "generated clips that came out desaturated: regenerate those with a better prompt instead"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the colours you expect (skin tones, sky, clothing, foliage) in the instruction, plus the scene.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "decompression",
+   "file": "ltx-2.5-22b-ic-lora-decompression-0.9.safetensors",
+   "name": "IC-LoRA Decompression",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "restoration",
+   "summary": "Cleans up low-bitrate, heavily compressed video: removes macroblocking, chroma bleed, ringing and banding and restores clean edges.",
+   "use_when": [
+    "a clip shows blocky compression artifacts, banding or colour smearing (typically uploaded or downloaded footage)"
+   ],
+   "avoid_when": [
+    "generated clips: their problems are rarely compression; regenerate instead",
+    "soft or blurry footage (use deblur)"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the scene as it should look clean; no other change is needed.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "deblur",
+   "file": "ltx-2.5-22b-ic-lora-deblur-0.9.safetensors",
+   "name": "IC-LoRA Deblur",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "restoration",
+   "summary": "Re-sharpens out-of-focus or defocused footage while keeping subject, framing and geometry. Works for people, wildlife, cities, food, night scenes. Designed for native 1080p.",
+   "use_when": [
+    "a clip is soft / out of focus when it should be sharp (the critic or the user says blurry, soft, out of focus)",
+    "the subject and motion are right and only the sharpness is wrong"
+   ],
+   "avoid_when": [
+    "motion blur that is part of the intended shot",
+    "a clip with wrong content or anatomy: regenerate it"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the scene as it should look in sharp focus.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "clean_plate",
+   "file": "ltx-2.5-22b-ic-lora-clean-plate-1.0.safetensors",
+   "name": "IC-LoRA Clean Plate",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "vfx",
+   "summary": "Removes people, cars and other moving subjects and rebuilds the background behind them (a clean plate). Works with a static or moving camera; can remove foreground occluders when enough background is visible.",
+   "use_when": [
+    "the user asks to remove a person / vehicle / moving thing from a clip, or wants the empty location without the subject"
+   ],
+   "avoid_when": [
+    "removing something that is the subject of the shot",
+    "fixing extra limbs or bad anatomy (regenerate instead)"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Say what to remove and describe the empty background that should remain.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "water_simulation",
+   "file": "ltx-2.5-22b-ic-lora-water-simulation-0.9.safetensors",
+   "name": "IC-LoRA Water Simulation",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "vfx",
+   "summary": "Adds realistic water to an existing clip (rivers, waves, rain, waterfalls, floods, splashes, wet reflections) that flows around and interacts with the subjects, keeping pose, clothing, camera and background.",
+   "use_when": [
+    "the clip is otherwise right and the user wants rain, a flood, waves, a river or splashes added",
+    "water must interact with a character that already looks right"
+   ],
+   "avoid_when": [
+    "a shot that has not been rendered yet (put the water in its prompt instead)",
+    "scenes that are already underwater"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the water: what kind, where it comes from, how much, how it moves.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "day_to_night",
+   "file": "ltx-2.5-22b-ic-lora-day-to-night-0.9.safetensors",
+   "name": "IC-LoRA Day to Night",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "relighting",
+   "summary": "Converts daytime footage to photoreal night while keeping composition, camera move and subject motion. Best at its trained resolutions with clips of about 4 s (97 frames).",
+   "use_when": [
+    "a finished daytime clip should become the same shot at night"
+   ],
+   "avoid_when": [
+    "clips much longer than ~5 s (quality drops; do it per segment)",
+    "when the shot has not been rendered yet: write the night lighting into the keyframe prompt",
+    "stylised looks that are not photographic"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the night lighting you want (moonlight, streetlamps, window glow).",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "pixel_upscaler",
+   "file": "ltx-2.5-22b-ic-lora-pixel-spatial-upscaler-x2-1.0.safetensors",
+   "name": "IC-LoRA Pixel Spatial Upscaler x2",
+   "ltx": "2.5",
+   "route": "v2v",
+   "category": "upscale",
+   "summary": "Generative 2x upscaler: invents new fine detail instead of just stretching pixels. Run on a finished low-resolution clip.",
+   "use_when": [
+    "the user asks for a higher-resolution version of a finished clip (final delivery)"
+   ],
+   "avoid_when": [
+    "before the clip is approved (it is slow and heavy: try on one clip first)",
+    "clips already at the project's output resolution unless the user wants more"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Describe the scene as it is; no change is wanted.",
+   "verified": false,
+   "note": "The result is a NEW attempt of the clip (the original is kept; the user can switch back). Costs about one clip render. Heavy on VRAM: output is twice the size.",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "ingredients",
+   "file": "ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+   "name": "IC-LoRA Ingredients (reference sheet)",
+   "ltx": "2.5",
+   "route": "none",
+   "category": "consistency",
+   "summary": "Conditions the video on one composite reference sheet holding the characters, props and location so they stay consistent across clips.",
+   "use_when": [
+    "the user wants video made straight from the reference pictures, with no keyframe",
+    "a short shot (up to about 6 s) whose characters, props and place are all in the reference list"
+   ],
+   "avoid_when": [
+    "the shot is longer than about 6 s",
+    "a precise starting composition is needed (use a keyframe)",
+    "the shot has no reference pictures"
+   ],
+   "strength": {
+    "default": 1.4,
+    "min": 0.8,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Set the shot's continuity to ingredients (not video_loras); list its characters, props and location in `entities` and name them in the motion prompt.",
+   "verified": false,
+   "note": "verified on this machine (2026-10-10): at strength 1.0 the clip often reproduced the reference sheet itself; at 1.4 it made new footage with the sheet's people and places every time (6 runs). A white sheet background was worse, not better.",
+   "unavailable_reason": "used through the shot setting continuity=ingredients (video straight from the reference images), not as a per-clip option"
+  },
+  {
+   "id": "distilled_23",
+   "file": "ltx2/ltx-2.3-22b-distilled-lora-dynamic_fro09_avg_rank_105_bf16.safetensors",
+   "name": "Distilled LoRA (2.3, rank-reduced)",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "speed",
+   "summary": "Applies the distilled model's few-step behaviour to the full 22B model.",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "distilled_23_v11",
+   "file": "ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors",
+   "name": "Distilled LoRA v1.1 (2.3, rank-reduced)",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "speed",
+   "summary": "Same, from distilled v1.1 (different look, better audio). A symlink: check it points to a real file.",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "ingredients_23",
+   "file": "ltx-2.3-22b-ic-lora-ingredients-0.9.safetensors",
+   "name": "IC-LoRA Ingredients (2.3)",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "consistency",
+   "summary": "Reference-sheet consistency for LTX 2.3.",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "lipdub",
+   "file": "ltx-2.3-22b-ic-lora-lipdub-0.9.safetensors",
+   "name": "IC-LoRA LipDub",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "lipsync",
+   "summary": "Re-syncs the mouth in an existing video to a new audio track (video + audio in).",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "union_control",
+   "file": "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+   "name": "IC-LoRA Union Control (motion guide)",
+   "ltx": "2.3",
+   "route": "internal",
+   "category": "control",
+   "summary": "Drives a new video from the structure and motion of a reference clip (edges of each guide frame). Trained for LTX 2.3 but tested working with the LTX 2.5 model. Used by the guided long-shot mode (continuity=guided), not chosen on its own.",
+   "use_when": [
+    "a long shot of one fluid motion that must stay consistent (set continuity=guided)"
+   ],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Set continuity=guided and write guide_prompt (not video_loras).",
+   "verified": false,
+   "note": "verified on this machine: the render follows the guide clip's motion frame by frame",
+   "unavailable_reason": ""
+  },
+  {
+   "id": "audio_reactive",
+   "file": "ltx2.3_audio_reactive_lora_v2.safetensors",
+   "name": "Audio Reactive v2",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "music",
+   "summary": "Motion and visual changes follow the beat of an audio track (trigger 'audio-reactive', strength 1.0-2.0).",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "transition_23",
+   "file": "ltx2.3-transition.safetensors",
+   "name": "Transition (zhuanchang)",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "transition",
+   "summary": "Tuned for first/last-frame transitions and transformations (trigger 'zhuanchang', strength 1.0, CFG 4).",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "crisp_enhance",
+   "file": "LTX2.3_Crisp_Enhance.safetensors",
+   "name": "Crisp Enhance",
+   "ltx": "2.3",
+   "route": "modifier",
+   "category": "look",
+   "summary": "Sharper, higher-contrast, crisp HD look.",
+   "use_when": [
+    "the user asks for a sharper, crisper, higher-contrast HD look on a clip or the whole film",
+    "footage looks soft or flat and the user wants more punch"
+   ],
+   "avoid_when": [
+    "the look is deliberately soft, dreamy, grainy or low-fi",
+    "together with soft_enhance (they pull opposite ways)"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "No trigger word. Describe the scene normally.",
+   "verified": false,
+   "note": "made for LTX 2.3 and NOT tested on the LTX 2.5 model this app uses: offered only when 'Try LoRAs made for LTX 2.3' is switched on in Settings",
+   "unavailable_reason": "",
+   "experimental_on": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "soft_enhance",
+   "file": "LTX2.3_Soft_Enhance.safetensors",
+   "name": "Soft Enhance",
+   "ltx": "2.3",
+   "route": "modifier",
+   "category": "look",
+   "summary": "Softer, more natural, organic contrast; can be stacked with Crisp Enhance.",
+   "use_when": [
+    "the user asks for a softer, more natural, organic, gentle-contrast look",
+    "footage looks harsh or over-sharpened"
+   ],
+   "avoid_when": [
+    "the user wants a crisp, punchy HD look",
+    "together with crisp_enhance unless the user asks for a blend"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "No trigger word. Describe the scene normally.",
+   "verified": false,
+   "note": "made for LTX 2.3 and NOT tested on the LTX 2.5 model this app uses: offered only when 'Try LoRAs made for LTX 2.3' is switched on in Settings",
+   "unavailable_reason": "",
+   "experimental_on": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "real3d",
+   "file": "3DREAL-strong-v2.safetensors",
+   "name": "3DREAL Strong",
+   "ltx": "2.3",
+   "route": "modifier",
+   "category": "render-to-real",
+   "summary": "Turns rough 3D renders into photoreal video (start the prompt with '3DREAL').",
+   "use_when": [
+    "the keyframe is a rough 3D render / game-engine look and the user wants it to read as real footage"
+   ],
+   "avoid_when": [
+    "the picture is already photoreal, painted or stylised on purpose"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "3DREAL",
+   "prompt_hint": "Start the motion prompt with '3DREAL' (added for you).",
+   "verified": false,
+   "note": "made for LTX 2.3 and NOT tested on the LTX 2.5 model this app uses: offered only when 'Try LoRAs made for LTX 2.3' is switched on in Settings",
+   "unavailable_reason": "",
+   "experimental_on": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "upscale_23",
+   "file": "ltx2.3_upscale_ic-lora_06250.safetensors",
+   "name": "Upscale IC-LoRA (2.3, unverified)",
+   "ltx": "2.3",
+   "route": "none",
+   "category": "upscale",
+   "summary": "An LTX 2.3 upscaling IC-LoRA; source unconfirmed.",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "needs the LTX 2.3 video model, which is not installed (the app uses LTX 2.5)"
+  },
+  {
+   "id": "post_apocalyptic",
+   "file": "Post_Apocalyptic.safetensors",
+   "name": "Post Apocalyptic",
+   "ltx": "2.3",
+   "route": "modifier",
+   "category": "style",
+   "summary": "Post-apocalyptic style (try 'PostApoco' in the prompt).",
+   "use_when": [
+    "the user asks for a post-apocalyptic, ruined, wasteland, abandoned-world look"
+   ],
+   "avoid_when": [
+    "a clean, bright, everyday or period setting"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "PostApoco",
+   "prompt_hint": "Mention the ruined/overgrown/dusty setting in the motion prompt as well.",
+   "verified": false,
+   "note": "made for LTX 2.3 and NOT tested on the LTX 2.5 model this app uses: offered only when 'Try LoRAs made for LTX 2.3' is switched on in Settings",
+   "unavailable_reason": "",
+   "experimental_on": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "cyberpunk",
+   "file": "ltx_Cinematic_sci-fi-cyberpunk.safetensors",
+   "name": "Cinematic Sci-Fi Cyberpunk",
+   "ltx": "2.3",
+   "route": "modifier",
+   "category": "style",
+   "summary": "Cinematic sci-fi / cyberpunk style (unverified, described from its filename).",
+   "use_when": [
+    "the user asks for a neon, rainy-night, sci-fi / cyberpunk city look"
+   ],
+   "avoid_when": [
+    "daylight, natural or period settings"
+   ],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "Mention neon light, wet streets or night in the motion prompt as well.",
+   "verified": false,
+   "note": "made for LTX 2.3 and NOT tested on the LTX 2.5 model this app uses: offered only when 'Try LoRAs made for LTX 2.3' is switched on in Settings",
+   "unavailable_reason": "",
+   "experimental_on": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "detailer_2",
+   "file": "LTX-2/ltx-2-19b-ic-lora-detailer.safetensors",
+   "name": "IC-LoRA Detailer (LTX-2 19B)",
+   "ltx": "2.0",
+   "route": "none",
+   "category": "detail",
+   "summary": "Refines fine detail in generated video; for the older LTX-2 19B model only.",
+   "use_when": [],
+   "avoid_when": [],
+   "strength": {
+    "default": 1.0,
+    "min": 0.3,
+    "max": 1.5
+   },
+   "trigger": "",
+   "prompt_hint": "",
+   "verified": false,
+   "note": "",
+   "unavailable_reason": "for the older LTX-2 19B model; does not work on LTX 2.5"
+  }
+ ]
+}

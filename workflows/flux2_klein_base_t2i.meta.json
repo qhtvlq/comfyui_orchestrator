@@ -1,0 +1,79 @@
+{
+  "mode": "t2i",
+  "family": "flux2_klein",
+  "description": "Flux 2 Klein 9B base (undistilled): more varied output, takes LoRAs better, real negative prompt; 20 steps with CFG.",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ],
+      [
+        "13",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ],
+      [
+        "13",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "14",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "13",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "12",
+        "cfg"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 20,
+    "cfg": 5.0
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "flux-2-klein-base-9b-fp8",
+  "name": "flux2_klein_base_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

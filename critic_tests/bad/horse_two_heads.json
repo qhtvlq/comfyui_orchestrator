@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "horse has a second head on the left",
+  "item": "head",
+  "location_hint": [
+    "head",
+    "left",
+    "front",
+    "neck"
+  ]
+}

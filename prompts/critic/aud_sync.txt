@@ -1,0 +1,3 @@
+Stage: VIDEO CLIP + AUDIO events. Question: does the picture sync with the audio? You see frames labeled with their timestamp and what the audio is doing at that moment (from speech recognition).
+{sync_frames}
+For frames marked SPEECH the character should have a visibly open/moving mouth; for frames marked SILENCE the mouth should be closed or at rest. Put each frame in `inventory` as "t=...": "mouth open|mouth closed|not visible". If the mouth is static (never visibly moving) through the speech frames, or clearly moves in silence, that is critical. If the face is not visible or too small to judge, mark "unsure".

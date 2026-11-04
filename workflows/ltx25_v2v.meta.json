@@ -1,0 +1,61 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 video to video with an IC-LoRA (repair / relight / VFX)",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "ltx25",
+  "description": "Takes a finished clip and makes a changed version of it with an LTX IC-LoRA (colourise, deblur, remove compression, remove a person, add water, day to night, 2x upscale). Used by the fix_clip tool, never for new shots. The original audio is kept.",
+  "params": {
+    "video": [
+      [
+        "video",
+        "file"
+      ]
+    ],
+    "prompt": [
+      [
+        "pos",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "neg",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "noise",
+        "noise_seed"
+      ]
+    ],
+    "lora_name": [
+      [
+        "lora",
+        "lora_name"
+      ]
+    ],
+    "lora_strength": [
+      [
+        "lora",
+        "strength_model"
+      ]
+    ],
+    "size": [
+      [
+        "resize",
+        "resize_type.shorter_size"
+      ]
+    ]
+  },
+  "defaults": {
+    "size": 704,
+    "lora_strength": 1.0
+  },
+  "output": "out",
+  "needs": [
+    "video"
+  ],
+  "ltx_version": "2.5",
+  "name": "ltx25_v2v"
+}

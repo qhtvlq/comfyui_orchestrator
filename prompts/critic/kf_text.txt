@@ -1,0 +1,3 @@
+Stage: KEYFRAME (text accuracy). Question: is the text drawn in this image spelled exactly as required?
+Required words (exact spelling, case ignored): {required_text}
+Read EVERY piece of text visible in the image letter by letter and put what you read into `inventory` as {"text 1": "what you read", ...}. Compare with the required words: a missing required word, a misspelled or garbled word, extra unrequested words in the same text block, or text that is cut off by the frame is a critical finding (location = which text, where in the frame). If the text is too small or blurry to read, mark it "unsure".

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "sparrow has two heads",
+  "item": "head",
+  "location_hint": [
+    "head",
+    "upper",
+    "left",
+    "front",
+    "top"
+  ]
+}

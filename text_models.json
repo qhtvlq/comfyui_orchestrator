@@ -1,0 +1,13 @@
+{
+  "_comment": "Text models the app can call in for a role. ollama_model '@planner' = whatever config.json uses as the planner. context_tokens null = read from the model's metadata (Ollama /api/show). run_ctx = the context window the app actually loads it with.",
+  "models": [
+    {"id": "qwen", "role": "orchestrator", "ollama_model": "@planner", "endpoint": "@ollama", "context_tokens": null, "run_ctx": null,
+     "max_output_tokens": 6144, "max_chunk_tokens": null, "prompt_format": "chat template applied by Ollama",
+     "strengths": "structure, briefs, bibles, critique, strict JSON, the only model that sees images",
+     "license_note": "Qwen family model; check the model card for the exact terms of the build you installed"},
+    {"id": "cydonia", "role": "writer", "ollama_model": "hf.co/TheDrummer/Cydonia-24B-v4.3-GGUF:Q5_K_M", "endpoint": "@ollama", "context_tokens": null, "run_ctx": 32768,
+     "max_output_tokens": 6144, "max_chunk_tokens": null, "prompt_format": "Mistral [INST] template, applied by Ollama",
+     "strengths": "voice, dialogue, tone, prose; weak on rigid structure, so the app specifies the format and validates it",
+     "license_note": "Finetune of a Mistral Small base; check TheDrummer's model card for the finetune's terms"}
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "Wan 2.1 VACE 14B \u2014 motion-controlled render (repaints a rough control video, the keyframe is the reference)",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "wan_vace",
+  "description": "Repaints a rough control video (a cut-out of the subject moved along a planned path, or a flat silhouette) realistically; the keyframe supplies the look and identity. 16 fps, 81 frames (~5 s), no sound. Used by the choreographed motion mode, never picked for ordinary shots.",
+  "params": {
+    "control": [
+      [
+        "video",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "start",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "pos",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "neg",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "ks",
+        "seed"
+      ]
+    ],
+    "width": [
+      [
+        "resize",
+        "resize_type.width"
+      ],
+      [
+        "start_resize",
+        "resize_type.width"
+      ],
+      [
+        "vace",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "resize",
+        "resize_type.height"
+      ],
+      [
+        "start_resize",
+        "resize_type.height"
+      ],
+      [
+        "vace",
+        "height"
+      ]
+    ],
+    "length": [
+      [
+        "vace",
+        "length"
+      ]
+    ],
+    "steps": [
+      [
+        "ks",
+        "steps"
+      ]
+    ],
+    "lora_strength": [
+      [
+        "lora",
+        "strength_model"
+      ]
+    ],
+    "strength": [
+      [
+        "vace",
+        "strength"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "length": 81,
+    "steps": 4,
+    "lora_strength": 0.3,
+    "strength": 1.0
+  },
+  "output": "out",
+  "needs": [
+    "control",
+    "image"
+  ],
+  "name": "wan_vace_control"
+}

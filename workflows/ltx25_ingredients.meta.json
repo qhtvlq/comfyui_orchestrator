@@ -1,0 +1,81 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 video straight from reference images (Ingredients IC-LoRA)",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "ltx25",
+  "description": "Makes a clip from ONE reference sheet (a black canvas holding a panel for each character, prop and the location) and a prompt: no keyframe is needed. Used by shots set to continuity=ingredients, never picked for ordinary shots. LoRA strength 1.4 (the model card's value): at 1.0 the clip often just reproduces the reference sheet as if it were a keyframe.",
+  "params": {
+    "sheet": [
+      [
+        "sheet",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "pos",
+        "text"
+      ]
+    ],
+    "negative": [
+      [
+        "neg",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "noise",
+        "noise_seed"
+      ]
+    ],
+    "lora_strength": [
+      [
+        "lora",
+        "strength_model"
+      ]
+    ],
+    "width": [
+      [
+        "sheet_resize",
+        "resize_type.width"
+      ]
+    ],
+    "height": [
+      [
+        "sheet_resize",
+        "resize_type.height"
+      ]
+    ],
+    "frames": [
+      [
+        "latent",
+        "length"
+      ],
+      [
+        "aud",
+        "frames_number"
+      ],
+      [
+        "repeat",
+        "amount"
+      ]
+    ]
+  },
+  "defaults": {
+    "lora_strength": 1.4,
+    "width": 768,
+    "height": 448,
+    "frames": 121
+  },
+  "output": "out",
+  "needs": [
+    "sheet"
+  ],
+  "ltx_version": "2.5",
+  "name": "ltx25_ingredients",
+  "limits": {
+    "min_seconds": 2,
+    "max_seconds": 6
+  }
+}

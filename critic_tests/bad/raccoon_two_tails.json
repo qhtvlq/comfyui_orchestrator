@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "raccoon has two ringed tails side by side",
+  "item": "tail",
+  "location_hint": [
+    "tail",
+    "bottom",
+    "right",
+    "log",
+    "front"
+  ],
+  "shot_description": "A raccoon sitting on a mossy log",
+  "prompt": "a raccoon sitting upright on a mossy log, one bushy ringed tail"
+}

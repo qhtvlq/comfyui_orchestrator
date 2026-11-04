@@ -1,0 +1,71 @@
+{
+  "mode": "edit",
+  "family": "qwen_image_edit",
+  "model_id": "qwen_image_edit_2511_fp8mixed",
+  "min_refs": 1,
+  "max_refs": 1,
+  "params": {
+    "ref1": [
+      [
+        "31",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "5",
+        "prompt"
+      ]
+    ],
+    "width": [
+      [
+        "40",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "40",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "8",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "8",
+        "cfg"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "2",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 8,
+    "cfg": 1.0
+  },
+  "output": "10",
+  "image_workflow": true,
+  "description": "Qwen Image Edit 2511 (Lightning 8-step) with 1 reference image: keeps identity/objects from the references while following an EDIT INSTRUCTION ('the woman from image 1 now stands in the room from image 2'). Strong at identity preservation and text edits.",
+  "name": "qwen_edit_2511_1",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

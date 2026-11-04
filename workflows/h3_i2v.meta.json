@@ -1,0 +1,58 @@
+{
+  "title": "MiniMax H3 (turbo) \u2014 image to video with generated audio",
+  "stage": "video",
+  "kind": "video",
+  "family": "minimax_h3",
+  "description": "MiniMax H3 image-to-video with generated sound. Strong at natural motion and realism; the prompt should describe action, camera movement and sound. Clips of 3-15 s. Use when the shot does not need lip-sync to a supplied audio track.",
+  "params": {
+    "width": [
+      [
+        "10",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "10",
+        "height"
+      ]
+    ],
+    "prompt": [
+      [
+        "10",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "duration": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "11",
+        "noise_seed"
+      ]
+    ]
+  },
+  "megapixels": 0.6,
+  "defaults": {
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 3,
+    "max_seconds": 15
+  },
+  "output": "19",
+  "needs": [
+    "image"
+  ],
+  "name": "h3_i2v"
+}

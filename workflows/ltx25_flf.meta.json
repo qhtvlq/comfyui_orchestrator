@@ -1,0 +1,89 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 first AND last frame to video (with generated audio)",
+  "stage": "video",
+  "kind": "video",
+  "family": "ltx25",
+  "description": "Animates from a start image AND ends exactly on an end image, so the clip travels between two given frames. Use for a shot that must arrive at a specific picture (a match cut into the next shot, a planned end pose). The prompt describes the motion that gets from the first picture to the second, plus camera and sound.",
+  "params": {
+    "prompt": [
+      [
+        "398:376",
+        "value"
+      ]
+    ],
+    "image": [
+      [
+        "395",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "398:372",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "398:360",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "398:362",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "398:361",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "398:339",
+        "noise_seed"
+      ]
+    ],
+    "negative": [
+      [
+        "398:373",
+        "text"
+      ]
+    ],
+    "end_image": [
+      [
+        "end_load",
+        "image"
+      ]
+    ]
+  },
+  "negative_base": "pc game, console game, video game, cartoon, childish, ugly",
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 2,
+    "max_seconds": 10
+  },
+  "output": "75",
+  "needs": [
+    "image",
+    "end_image"
+  ],
+  "name": "ltx25_flf",
+  "end_image": true,
+  "lora": {
+    "model": [
+      "398:384",
+      0
+    ],
+    "clip": null
+  },
+  "ltx_version": "2.5"
+}

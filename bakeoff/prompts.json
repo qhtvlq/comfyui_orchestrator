@@ -1,0 +1,119 @@
+{
+ "_note": "Prompts for the bake-off (8 per category). Weak-spot stressors: hands, crowds, a sentence of text. Edit freely; add 'required_text' lists to text prompts.",
+ "categories": {
+  "photoreal": [
+   "A candid portrait of a middle-aged fisherman with a weathered face and grey stubble, mending a net on a wooden dock at golden hour, shallow depth of field",
+   "A young woman laughing on a busy city sidewalk, holding a paper cup of coffee in both hands, natural light, 50mm photo",
+   "Two friends sharing a picnic blanket in a park, one pouring tea from a thermos, hands clearly visible, soft afternoon sun",
+   "A chef plating a dish in a professional kitchen, close-up of his hands arranging microgreens with tweezers",
+   "A crowded farmers market on a Saturday morning with many shoppers and colorful produce stalls, wide shot",
+   "An elderly couple dancing in their living room, warm lamp light, photographic realism",
+   "A close-up portrait of a child with freckles blowing a dandelion, backlit",
+   "A mechanic leaning on a vintage car in a garage, reading a handwritten sign that says OPEN 24 HOURS"
+  ],
+  "cinematic": [
+   "A lone detective under a streetlight in a rain-soaked neon alley at night, steam rising, cinematic anamorphic lighting",
+   "An astronaut walking across a red desert toward a crashed ship with a huge ringed planet in the sky, epic wide shot",
+   "A medieval knight and a dragon facing each other on a burning bridge, dramatic backlit smoke, many details",
+   "A tense dinner scene: six people around a long candle-lit table, one stands holding a glass, moody low-key lighting",
+   "A cyberpunk market street with hundreds of people, hanging signs, rain and reflections, volumetric light",
+   "A pilot silhouetted in a cockpit at sunrise above clouds, lens flare, film grain",
+   "A ship in a violent storm with giant waves and lightning, seen from the deck, dramatic composition",
+   "A wizard raising a glowing staff in a ruined cathedral, shafts of light through broken windows"
+  ],
+  "illustration": [
+   "A watercolor storybook illustration of a small fox reading under a giant mushroom, pastel colors, soft light",
+   "An anime-style girl with long silver hair standing on a rooftop at sunset, wind in her hair, detailed shading",
+   "A children's book illustration of a bear and a rabbit having a tea party, simple shapes, warm colors",
+   "A painterly fantasy landscape with floating islands and waterfalls, loose brushwork, rich colors",
+   "A flat vector illustration of a bustling coastal town with many tiny people and boats, bold shapes",
+   "A cute cartoon robot waving with both hands, thick outlines, bright colors, white background",
+   "An ink and watercolor portrait of an old sailor with a pipe, expressive lines",
+   "A cozy cottage interior illustration with a cat sleeping by the fireplace, hand-painted texture"
+  ],
+  "text_poster": [
+   "A vertical travel poster for the town of PORT LANTERN with the large headline PORT LANTERN and the tagline Where the lights stay on",
+   "A movie title card that reads THE LAST ORCHARD in big serif letters over a dusky orchard silhouette",
+   "A coffee shop menu board that says TODAY'S SPECIALS: Latte 4, Mocha 5, Cold Brew 4 in chalk lettering",
+   "A retro 1950s diner sign in neon reading ROSIE'S DINER - OPEN LATE, photographed at night",
+   "A book cover with the title MOONLIT TIDES and the author name ELENA MARSH on a seascape",
+   "A concert flyer: THE VELVET HOURS LIVE - FRIDAY 9PM - THE BLUE ROOM with bold graphic design",
+   "A bakery storefront with a hand-painted window sign saying Fresh Bread Daily and a smaller line Since 1962",
+   "A product label for honey jar with the words WILDFLOWER HONEY, NET WT 12 OZ, clean typography"
+  ],
+  "lineart": [
+   "Black and white ink line art coloring page of a forest with owls, foxes and mushrooms, bold clean outlines, no shading",
+   "Clean line drawing of a vintage motorcycle, technical illustration style, black lines on white",
+   "A mandala pattern coloring page with intricate petals, crisp black outlines",
+   "Line art of a girl holding a bouquet, hands clearly drawn with five fingers each, simple outlines",
+   "Ink drawing of a crowded medieval village street with many houses and people, thin precise lines",
+   "A stencil-style black silhouette of a wolf howling at the moon, high contrast, two colors",
+   "A cat curled up on a pillow, single continuous line drawing",
+   "Comic-style inked panel of a superhero landing in a city, strong blacks, no color"
+  ],
+  "sticker": [
+   "A die-cut sticker of a smiling cartoon avocado with sunglasses, white border, flat colors",
+   "A kawaii sticker sheet of six different small animals, each separate with a white outline",
+   "A retro badge sticker with the words KEEP IT WEIRD in bold letters and a lightning bolt",
+   "A holographic-style sticker of a rocket ship with stars, thick white outline",
+   "A vintage travel sticker of a mountain with the words NATIONAL PARK, distressed texture",
+   "A cute cartoon cat holding a coffee cup, sticker design, isolated on plain background",
+   "A pixel-art heart sticker with a shine, clean edges",
+   "A set of three plant-pot stickers with different succulents, white borders"
+  ],
+  "surreal": [
+   "A giant whale floating through a cloudy sky above a quiet small town, dreamlike, soft light",
+   "A staircase spiraling up into a sea of stars, a lone figure climbing, surreal oil painting",
+   "A room whose floor is a mirror lake with doors standing in the water, melting clocks on the walls",
+   "A forest of enormous glass flowers with tiny glowing creatures, fantasy surrealism",
+   "A woman whose hair turns into a flock of birds, studio portrait, surreal photo manipulation",
+   "A city built on the back of a giant sleeping turtle in an endless ocean, dreamy atmosphere",
+   "An upside-down cathedral hanging from the clouds with rain falling upward",
+   "A chess game played by two giant hands in a desert, long shadows"
+  ],
+  "product": [
+   "A premium perfume bottle on a marble pedestal with soft studio lighting and subtle reflections, clean product photography",
+   "A pair of white sneakers floating against a pastel background, crisp shadows, commercial photo",
+   "A glass of iced coffee with condensation and ice cubes on a wooden table, macro product shot",
+   "A smartwatch on a wrist, close-up, readable clock face showing 10:09",
+   "A skincare cream jar with a minimalist label that says AURA, surrounded by fresh botanicals, soft light",
+   "A bottle of craft beer with a hand-drawn label, water droplets, dark moody background",
+   "A backpack on a rock in a mountain landscape, product catalog style",
+   "A set of ceramic mugs stacked, studio lighting, neutral background, hands holding one mug"
+  ]
+ },
+ "required_text": {
+  "A vertical travel poster": [
+   "PORT LANTERN",
+   "Where the lights stay on"
+  ],
+  "A movie title card": [
+   "THE LAST ORCHARD"
+  ],
+  "A coffee shop menu": [
+   "SPECIALS",
+   "Latte",
+   "Mocha",
+   "Cold Brew"
+  ],
+  "A retro 1950s diner": [
+   "ROSIE'S DINER",
+   "OPEN LATE"
+  ],
+  "A book cover": [
+   "MOONLIT TIDES",
+   "ELENA MARSH"
+  ],
+  "A concert flyer": [
+   "THE VELVET HOURS",
+   "BLUE ROOM"
+  ],
+  "A bakery storefront": [
+   "Fresh Bread Daily",
+   "1962"
+  ],
+  "A product label": [
+   "WILDFLOWER HONEY"
+  ]
+ }
+}

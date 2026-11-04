@@ -1,0 +1,56 @@
+{
+  "title": "MiniMax H3 (ref2va) \u2014 video straight from reference pictures",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "minimax_h3",
+  "description": "MiniMax H3 Reference-to-Video: up to 9 separate reference pictures (characters, places, props), each tagged <Picture N> in the prompt and given one job. No keyframe. Used by shots with continuity=h3_refs, never picked for ordinary shots. Not yet test-rendered on this machine.",
+  "params": {
+    "prompt": [
+      [
+        "10",
+        "prompt"
+      ]
+    ],
+    "width": [
+      [
+        "10",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "10",
+        "height"
+      ]
+    ],
+    "duration": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "11",
+        "noise_seed"
+      ]
+    ]
+  },
+  "megapixels": 0.6,
+  "defaults": {
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 5,
+    "max_seconds": 15
+  },
+  "output": "19",
+  "needs": [
+    "refs"
+  ],
+  "ltx_version": null,
+  "name": "h3_ref2va",
+  "ref_node": "10",
+  "ref_loader_template": "20",
+  "max_refs": 9
+}

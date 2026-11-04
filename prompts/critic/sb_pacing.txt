@@ -1,0 +1,8 @@
+Stage: STORYBOARD (text only, no images).
+Question: is each shot short enough to generate in ONE clip, and does the sequence tell the story in order?
+Clip length limits for the chosen video model: {limits}
+Total audio length (if any): {audio_length}
+Shot list:
+{shot_list}
+{extra_context}
+Check: every video/lipsync shot is inside the limits; durations sum to the intended length; shots are in a logical story order; lip-sync/audio-driven shots cover the audio timeline in order without gaps or overlaps; nothing important is rushed or dragged. Findings: location = shot id (or "timeline"). Out-of-limit durations and audio gaps/overlaps are critical; weak rhythm is minor. `fix` = concrete duration/ordering edits.

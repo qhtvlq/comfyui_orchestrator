@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Establishing view of a location: Violent stormy sea at night: dark churning waves with white foam crashing, heavy rain falling in sheets, occasional lightning flashes, gray-green water under a black storm sky, spray and mist rising off the waves. No people, wide clean composition showing the layout, distinctive architecture, materials, colours and lighting. Style: cinematic 35mm film, moody desaturated teal-gray storm palette with a single warm amber lantern glow, heavy rain, dramatic storm light, anamorphic widescreen, fine film grain",
+  "shot_description": "Establishing view of a location: Violent stormy sea at night: dark churning waves with white foam crashing, heavy rain falling in sheets, occasional lightning flashes, gray-green water under a black s",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

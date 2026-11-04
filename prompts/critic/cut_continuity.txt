@@ -1,0 +1,5 @@
+Stage: ASSEMBLED MOVIE. Question: CONTINUITY ACROSS A CUT. Image 1 is the LAST frame of shot {shot_a}; image 2 is the FIRST frame of shot {shot_b}.
+Shot {shot_a}: {desc_a}
+Shot {shot_b}: {desc_b}
+Entities appearing in both shots: {shared}
+Unless the storyboard intends a change of scene, do the characters (face, hair, clothing, colors), setting and lighting match across the cut? Put each attribute in `inventory` as "attribute": "match|differs". A defining attribute of a shared character/location that differs without the storyboard calling for it is critical (location = what and where in image 2).

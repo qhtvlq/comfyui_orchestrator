@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Establishing view of a location: Interior of an old stone lighthouse: narrow spiral iron staircase with rusted handrail winding up weathered gray stone walls, small round porthole windows letting in cold storm light, dark wooden floor, oil-stained steps, a lamp room at the top with tall arched glass windows, aged brass fixtures and iron railings. No people, wide clean composition showing the layout, distinctive architecture, materials, colours and lighting. Style: cinematic 35mm film, moody desaturated teal-gray storm palette with a single warm amber lantern glow, heavy rain, dramatic storm light, anamorphic widescreen, fine film grain",
+  "shot_description": "Establishing view of a location: Interior of an old stone lighthouse: narrow spiral iron staircase with rusted handrail winding up weathered gray stone walls, small round porthole windows letting in c",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

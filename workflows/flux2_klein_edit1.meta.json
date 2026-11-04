@@ -1,0 +1,54 @@
+{
+  "title": "Flux.2 Klein 9B \u2014 image edit (1 reference)",
+  "stage": "keyframe",
+  "kind": "image",
+  "description": "Image generation conditioned on reference image(s): keeps the character/product/style from the reference while following the prompt (write the prompt as an EDIT instruction, e.g. 'the same woman now standing on a rooftop at dusk, wide shot'). Use for keyframes when the shot has reference images.",
+  "params": {
+    "prompt": [
+      [
+        "75:74",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "75:66",
+        "width"
+      ],
+      [
+        "75:62",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "75:66",
+        "height"
+      ],
+      [
+        "75:62",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "75:73",
+        "noise_seed"
+      ]
+    ],
+    "ref1": [
+      [
+        "76",
+        "image"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704
+  },
+  "output": "9",
+  "max_refs": 1,
+  "min_refs": 1,
+  "name": "flux2_klein_edit1"
+}

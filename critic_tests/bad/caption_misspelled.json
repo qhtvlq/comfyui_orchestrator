@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "kf_technical"
+  ],
+  "defect": "burned-in caption is garbled/misspelled ('Inheritiage', 'layyer')",
+  "item": "text",
+  "location_hint": [
+    "caption",
+    "bottom",
+    "text",
+    "words"
+  ],
+  "found_by": "human review"
+}

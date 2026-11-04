@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Hero product shot, 3D animated commercial style: the same cereal box from the reference image, a dark green box with a big yellow TRASH logo and a raccoon mascot, centered on a clean kitchen counter in soft morning light, a bowl of colorful trash cereal beside it, clean bright background with gentle bokeh, centered composition, premium glossy finish.",
+  "shot_description": "Hero product shot, 3D animated commercial style: the same cereal box from the reference image, a dark green box with a big yellow TRASH logo and a raccoon mascot, centered on a clean kitchen counter i",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Extreme close-up, low angle, of a single silver coin suspended in mid-air, frozen in time, hovering approximately 2 centimeters above the surface of a rain-filled puddle on dark wet asphalt at night. The coin is NOT touching the water; there is a visible gap of air between the bottom of the coin and the puddle surface. The puddle surface below is perfectly still and flat, reflecting vivid magenta and cyan neon sign lights from the blurred background. Raindrops are visible falling through the air. Shallow depth of field, moody cinematic neon-noir atmosphere, vertical 9:16. The coin should be sharp and in focus, with the background and the water surface slightly softer. No ripples in the water yet.",
+  "shot_description": "Extreme close-up, low angle, of a single silver coin suspended in mid-air, frozen in time, hovering approximately 2 centimeters above the surface of a rain-filled puddle on dark wet asphalt at night. ",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

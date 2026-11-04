@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Bright sunny suburban kitchen in the morning, 3D animated family commercial style, warm golden window light. A warm mother in her early 30s with brown hair in a messy bun, cream knit sweater and yellow floral apron stands at the kitchen island smiling kindly, medium shot, soft bokeh of cabinets and a fruit bowl, cheerful cozy mood, high quality render.",
+  "shot_description": "Bright sunny suburban kitchen in the morning, 3D animated family commercial style, warm golden window light. A warm mother in her early 30s with brown hair in a messy bun, cream knit sweater and yello",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

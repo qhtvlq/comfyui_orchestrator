@@ -1,0 +1,3 @@
+Stage: VIDEO CLIP. {n} frames in order with timestamps. Question: MORPHING AND FLICKER of objects and background (body-part counts are checked elsewhere).
+Step 1: describe each frame in one sentence.
+Step 2: compare CONSECUTIVE frames and report any change in shape, color, size, count or position of objects, props, text, or background elements that the intended action ({shot_description}) does not explain — name the frame numbers. Examples: a prop that changes design, a window that appears, buildings that melt, lighting that jumps. Unexplained change that would be visible to a viewer is critical; small shimmer is minor.

@@ -1,0 +1,3 @@
+Stage: VIDEO CLIP. {n} frames in order with timestamps. Question: CAMERA MOVEMENT.
+Described camera behaviour: {camera_expectation}
+Judge from how the framing, scale of subjects and background parallax change across the frames: does the camera move as described (static / pan / push-in / dolly / tilt / orbit) and not drift, zoom or shake unprompted? A described move that does not happen, a wrong kind of move, or unprompted heavy drift/shake is critical; slightly weak movement is minor.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI Orchestrator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ctext y=%2726%27 font-size=%2728%27 fill=%27%23a78bfa%27%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="logo">◈</span> ComfyUI Orchestrator</div>
+  <div class="pills" id="pills"></div>
+  <div class="spacer"></div>
+  <div id="phase" class="phase idle">idle</div>
+</header>
+
+<div id="layout">
+  <aside id="sidebar">
+    <button id="newProject" class="primary wide">+ New project</button>
+    <div id="projectList"></div>
+  </aside>
+
+  <main id="chatPane">
+    <div id="chatEmpty" class="empty hidden">
+      <h2>What do you want to make?</h2>
+      <p>Describe it, attach reference images or an audio track, and I'll write the script, split it into shots,
+         render them in ComfyUI and check the results.</p>
+      <ul>
+        <li>"A 30-second vertical TikTok of this character lip-syncing to my attached song, neon city at night"</li>
+        <li>"A 6-shot product teaser for these sneakers (photos attached), slow cinematic camera moves"</li>
+      </ul>
+    </div>
+    <div id="messages"></div>
+    <div id="composer">
+      <div id="autoAnswer" class="banner hidden"></div>
+      <div id="attachments"></div>
+      <div class="inputrow">
+        <button id="attachBtn" class="ghost" title="Attach images / audio">📎</button>
+        <textarea id="input" rows="1" placeholder="Describe what you want to make…"></textarea>
+        <button id="sendBtn" class="primary">Send</button>
+      </div>
+      <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*" hidden>
+    </div>
+  </main>
+
+  <section id="sidePane">
+    <nav id="tabs">
+      <button data-tab="workflow" class="active">Workflow</button>
+      <button data-tab="board">Storyboard</button>
+      <button data-tab="script">Script</button>
+      <button data-tab="assets">Assets</button>
+      <button data-tab="activity">Activity</button>
+      <button data-tab="models">Models</button>
+      <button data-tab="workflows">Workflows</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <div id="tabBody"></div>
+  </section>
+</div>
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+<script src="/static/workflow.js"></script>
+<script src="/static/focus.js"></script>
+</body>
+</html>

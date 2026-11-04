@@ -1,0 +1,73 @@
+{
+  "title": "MiniMax H3 \u2014 motion-referenced render (the keyframe is <Picture 1>, a rough control video is <Video 1>)",
+  "stage": "video_fix",
+  "kind": "video",
+  "family": "minimax_h3",
+  "description": "MiniMax H3 reference-to-video with the keyframe as a picture reference and a rough control video as a video reference; the prompt must name them (<Picture 1>, <Video 1>). 24 fps, with generated sound. Used by the choreographed motion mode, never picked for ordinary shots.",
+  "params": {
+    "control": [
+      [
+        "video",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "start",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "ref",
+        "prompt"
+      ]
+    ],
+    "seed": [
+      [
+        "noise",
+        "noise_seed"
+      ]
+    ],
+    "width": [
+      [
+        "ref",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "ref",
+        "height"
+      ]
+    ],
+    "duration": [
+      [
+        "secs",
+        "value"
+      ]
+    ],
+    "steps": [
+      [
+        "sched",
+        "steps"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "duration": 5,
+    "steps": 6
+  },
+  "limits": {
+    "min_seconds": 3,
+    "max_seconds": 15
+  },
+  "output": "out",
+  "needs": [
+    "control",
+    "image"
+  ],
+  "name": "h3_motion_ref"
+}

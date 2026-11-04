@@ -1,0 +1,66 @@
+{
+  "title": "Flux.2 Klein 9B \u2014 image edit (3 references)",
+  "stage": "keyframe",
+  "kind": "image",
+  "description": "Like the 2-reference edit, with a third reference (typically character + location + prop).",
+  "params": {
+    "prompt": [
+      [
+        "92:109",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "92:113",
+        "width"
+      ],
+      [
+        "92:102",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "92:113",
+        "height"
+      ],
+      [
+        "92:102",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "92:106",
+        "noise_seed"
+      ]
+    ],
+    "ref1": [
+      [
+        "76",
+        "image"
+      ]
+    ],
+    "ref2": [
+      [
+        "121",
+        "image"
+      ]
+    ],
+    "ref3": [
+      [
+        "123",
+        "image"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704
+  },
+  "output": "122",
+  "max_refs": 3,
+  "min_refs": 3,
+  "name": "flux2_klein_edit3"
+}

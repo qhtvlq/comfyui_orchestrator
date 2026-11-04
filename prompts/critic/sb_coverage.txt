@@ -1,0 +1,9 @@
+Stage: STORYBOARD (text only, no images).
+Question: does EVERY element of the user's description appear in at least one shot?
+User's description (everything they asked for, in order):
+{user_request}
+
+Shot list:
+{shot_list}
+{extra_context}
+Go through the user's description element by element (each character, place, prop, action, mood, style, audio/lyric requirement, length) and name the shot id that covers it. In `inventory` give {"elements_checked": N, "elements_covered": M}. Every missing or contradicted element is a finding: item = the element, expected = what the user asked for, observed = what the shots contain instead (or "absent"), location = the closest shot id or "whole storyboard". Missing elements the user explicitly asked for are critical; embellishments you merely find thin are minor. `fix` = which shot to add or which existing shot to change, concretely.

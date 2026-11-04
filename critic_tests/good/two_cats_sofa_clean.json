@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "note": "TWO separate cats side by side \u2014 each has one head; tests that two subjects are not flagged as one two-headed animal"
+}

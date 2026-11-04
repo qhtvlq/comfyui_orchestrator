@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Bright suburban kitchen, morning, 3D animated family commercial style, warm golden light. A 6-year-old boy with messy blond hair, round face, blue dinosaur T-shirt and gray shorts sits on a wooden stool at the kitchen table, arms crossed, serious deadpan expression, medium close-up, soft bokeh background, playful comedic mood.",
+  "shot_description": "Bright suburban kitchen, morning, 3D animated family commercial style, warm golden light. A 6-year-old boy with messy blond hair, round face, blue dinosaur T-shirt and gray shorts sits on a wooden sto",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

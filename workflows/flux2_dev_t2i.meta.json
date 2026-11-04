@@ -1,0 +1,73 @@
+{
+  "mode": "t2i",
+  "family": "flux2_dev",
+  "description": "Flux 2 dev (GGUF Q5) text-to-image: best prompt fidelity and quality of the Flux 2 set; slowest \u2014 for hero images.",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ],
+      [
+        "13",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ],
+      [
+        "13",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "14",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "13",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "11",
+        "guidance"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 20,
+    "guidance": 4.0
+  },
+  "min_refs": 0,
+  "max_refs": 0,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "flux2-dev-Q5_K_M",
+  "name": "flux2_dev_t2i",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]"
+}

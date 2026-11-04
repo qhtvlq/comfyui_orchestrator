@@ -1,0 +1,344 @@
+{
+ "unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "weight_dtype": "default",
+   "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "type": "ltxv",
+   "device": "default",
+   "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "A video."
+  }
+ },
+ "neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "clip",
+    0
+   ],
+   "text": "worst quality, inconsistent motion, blurry, jittery, distorted"
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1
+  }
+ },
+ "sampler_sel": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler_ancestral"
+  }
+ },
+ "sigmas": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler_sel",
+    0
+   ],
+   "sigmas": [
+    "sigmas",
+    0
+   ],
+   "latent_image": [
+    "av",
+    0
+   ]
+  }
+ },
+ "sep": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "sample",
+    0
+   ]
+  }
+ },
+ "crop": {
+  "class_type": "LTXVCropGuides",
+  "inputs": {
+   "positive": [
+    "guide",
+    0
+   ],
+   "negative": [
+    "guide",
+    1
+   ],
+   "latent": [
+    "sep",
+    0
+   ]
+  }
+ },
+ "dec": {
+  "class_type": "VAEDecodeTiled",
+  "inputs": {
+   "tile_size": 512,
+   "overlap": 64,
+   "temporal_size": 64,
+   "temporal_overlap": 16,
+   "samples": [
+    "crop",
+    2
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "adec": {
+  "class_type": "LTXVAudioVAEDecode",
+  "inputs": {
+   "samples": [
+    "sep",
+    1
+   ],
+   "audio_vae": [
+    "avae",
+    0
+   ]
+  }
+ },
+ "lora": {
+  "class_type": "LTXICLoRALoaderModelOnly",
+  "inputs": {
+   "lora_name": "ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "unet",
+    0
+   ]
+  }
+ },
+ "sheet": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "sheet.png"
+  }
+ },
+ "sheet_resize": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "resize_type": "scale dimensions",
+   "scale_method": "lanczos",
+   "input": [
+    "sheet",
+    0
+   ],
+   "resize_type.width": 768,
+   "resize_type.height": 448,
+   "resize_type.crop": "center"
+  }
+ },
+ "size": {
+  "class_type": "GetImageSize",
+  "inputs": {
+   "image": [
+    "sheet_resize",
+    0
+   ]
+  }
+ },
+ "repeat": {
+  "class_type": "RepeatImageBatch",
+  "inputs": {
+   "image": [
+    "sheet_resize",
+    0
+   ],
+   "amount": 121
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLTXVLatentVideo",
+  "inputs": {
+   "batch_size": 1,
+   "width": [
+    "size",
+    0
+   ],
+   "height": [
+    "size",
+    1
+   ],
+   "length": 121
+  }
+ },
+ "cond": {
+  "class_type": "LTXVConditioning",
+  "inputs": {
+   "positive": [
+    "pos",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "frame_rate": 24
+  }
+ },
+ "guide": {
+  "class_type": "LTXAddVideoICLoRAGuide",
+  "inputs": {
+   "frame_idx": 0,
+   "strength": 1,
+   "latent_downscale_factor": [
+    "lora",
+    1
+   ],
+   "crop": "disabled",
+   "use_tiled_encode": false,
+   "tile_size": 256,
+   "tile_overlap": 64,
+   "positive": [
+    "cond",
+    0
+   ],
+   "negative": [
+    "cond",
+    1
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "latent": [
+    "latent",
+    0
+   ],
+   "image": [
+    "repeat",
+    0
+   ]
+  }
+ },
+ "aud": {
+  "class_type": "LTXVEmptyLatentAudio",
+  "inputs": {
+   "batch_size": 1,
+   "audio_vae": [
+    "avae",
+    0
+   ],
+   "frames_number": 121,
+   "frame_rate": 24
+  }
+ },
+ "av": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "guide",
+    2
+   ],
+   "audio_latent": [
+    "aud",
+    0
+   ]
+  }
+ },
+ "guider": {
+  "class_type": "LTXVDualCFGGuider",
+  "inputs": {
+   "video_cfg": 1,
+   "audio_cfg": 1,
+   "model": [
+    "lora",
+    0
+   ],
+   "positive": [
+    "guide",
+    0
+   ],
+   "negative": [
+    "guide",
+    1
+   ]
+  }
+ },
+ "make": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "dec",
+    0
+   ],
+   "audio": [
+    "adec",
+    0
+   ],
+   "fps": 24
+  }
+ },
+ "out": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "filename_prefix": "video/LTX-2.5_ingredients",
+   "format": "auto",
+   "format.codec": "auto",
+   "video": [
+    "make",
+    0
+   ]
+  }
+ }
+}

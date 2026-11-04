@@ -1,0 +1,81 @@
+{
+  "title": "LTX 2.5 22B distilled \u2014 image to video (with generated audio)",
+  "stage": "video",
+  "kind": "video",
+  "family": "ltx25",
+  "description": "Animates a keyframe image into a video clip (with ambient audio/sfx). Use for ANY shot that does not need lip-sync to a supplied audio track. The prompt should describe motion, camera movement and sound, not the static look.",
+  "params": {
+    "prompt": [
+      [
+        "398:376",
+        "value"
+      ]
+    ],
+    "image": [
+      [
+        "395",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "398:372",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "398:360",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "398:362",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "398:361",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "398:339",
+        "noise_seed"
+      ]
+    ],
+    "negative": [
+      [
+        "398:373",
+        "text"
+      ]
+    ]
+  },
+  "negative_base": "pc game, console game, video game, cartoon, childish, ugly",
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 2,
+    "max_seconds": 10
+  },
+  "output": "75",
+  "needs": [
+    "image"
+  ],
+  "name": "ltx25_i2v",
+  "lora": {
+    "model": [
+      "398:384",
+      0
+    ],
+    "clip": null
+  },
+  "ltx_version": "2.5"
+}

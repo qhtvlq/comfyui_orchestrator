@@ -1,0 +1,72 @@
+{
+  "title": "MiniMax H3 (turbo) \u2014 image + audio to video (lip-sync)",
+  "stage": "video",
+  "kind": "video",
+  "family": "minimax_h3",
+  "lipsync": true,
+  "description": "MiniMax H3 with the supplied audio segment anchored to the clip so the character speaks/sings it. Use ONLY for shots with audio_start/audio_end and a visible face; the prompt describes performance, expression and camera.",
+  "params": {
+    "width": [
+      [
+        "10",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "10",
+        "height"
+      ]
+    ],
+    "prompt": [
+      [
+        "10",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "duration": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "11",
+        "noise_seed"
+      ]
+    ],
+    "audio": [
+      [
+        "20",
+        "audio"
+      ]
+    ],
+    "audio_start": [
+      [
+        "21",
+        "start_index"
+      ]
+    ]
+  },
+  "megapixels": 0.6,
+  "defaults": {
+    "duration": 5
+  },
+  "limits": {
+    "min_seconds": 3,
+    "max_seconds": 15
+  },
+  "output": "19",
+  "needs": [
+    "image",
+    "audio"
+  ],
+  "name": "h3_ia2v"
+}

@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "kf_consistency"
+  ],
+  "reference": "keeper_original.png",
+  "reference_label": "Elias, the lighthouse keeper (character)",
+  "reference_kind": "character",
+  "defect": "rain slicker is bright red; the reference is yellow",
+  "item": "cloth",
+  "location_hint": [
+    "coat",
+    "jacket",
+    "slicker",
+    "torso",
+    "body",
+    "clothing"
+  ],
+  "shot_description": "Elias beside the glowing brass lantern in the lamp room"
+}

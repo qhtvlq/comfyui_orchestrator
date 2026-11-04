@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Close shot from inside the lamp room: Elias in profile, his white beard and yellow rain slicker rim-lit by the warm glow of the Brass lantern he holds at his side, gazing out through rain-streaked arched glass at the Stormy sea, dark churning waves below and a lightning flash far out, cinematic 35mm film look, moody desaturated teal-gray palette with a warm amber rim light, anamorphic widescreen, fine film grain",
+  "shot_description": "Close shot from inside the lamp room: Elias in profile, his white beard and yellow rain slicker rim-lit by the warm glow of the Brass lantern he holds at his side, gazing out through rain-streaked arc",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

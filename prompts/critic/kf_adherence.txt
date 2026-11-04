@@ -1,0 +1,9 @@
+Stage: KEYFRAME. Here is the intended shot:
+{shot_description}
+
+Visual prompt that was used to render it:
+{prompt}
+
+{still_note}
+
+First describe the image WITHOUT reference to the intended shot. Then compare, item by item: subject, action, setting, time of day, lighting, camera angle and framing, and every named prop. For each item decide match, partial or missing and quote what you see in `observed`. Put one entry in `inventory` per item as "item": "match|partial|missing". Fail the image (critical finding) if any named subject or action is missing or wrong; partial matches on lighting/mood/framing are minor. Judge what the shot is ABOUT: the subject(s) and how many, the main action or pose, the setting, and props the beat depends on are critical when missing or wrong. Incidental flourishes in the prompt (where a tail or ears are held, how a background item hangs or sways, the exact number or placement of minor set dressing, a pose nuance such as 'both paws' versus 'one paw') are minor even if absent, unless the shot description makes them the point of the shot.

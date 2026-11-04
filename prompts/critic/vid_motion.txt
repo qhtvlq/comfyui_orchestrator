@@ -1,0 +1,5 @@
+Stage: VIDEO CLIP. {n} frames in order with timestamps. Intended action: {shot_description}
+Motion prompt used: {prompt}
+{lipsync_note}Step 1: describe each frame in one sentence WITHOUT reference to the intended action.
+Step 2: judge whether the intended action ACTUALLY HAPPENED across the frames (not just the first or last pose). Quote the frames that prove it or the frames showing it is missing.
+Step 3: judge motion quality: smooth progression, no teleporting between frames, no freezing where movement is needed, no limbs bending the wrong way. A clip that is essentially static when the action requires movement, or where the action does not happen, is critical.

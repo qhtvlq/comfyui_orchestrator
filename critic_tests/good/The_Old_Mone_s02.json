@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "The same regal silver-grey long-haired Maine Coon cat from the reference image, thick cream-and-white ruff mane, green eyes, small pink nose, seated upright on a burgundy velvet settee in a dim paneled study, deadpan stare into camera, medium shot, a framed oil painting of a harbor and tall ships on the wall, crystal decanter on a side table, warm amber candlelight, photorealistic cinematic 35mm still, and one line of ivory serif text at the bottom reading exactly: We do not own yachts. We own the harbors.",
+  "shot_description": "The same regal silver-grey long-haired Maine Coon cat from the reference image, thick cream-and-white ruff mane, green eyes, small pink nose, seated upright on a burgundy velvet settee in a dim panele",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

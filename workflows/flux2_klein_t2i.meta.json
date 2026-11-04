@@ -1,0 +1,39 @@
+{
+  "title": "Flux.2 Klein 9B \u2014 text to image",
+  "stage": "keyframe",
+  "kind": "image",
+  "description": "Fast (4-step) text-to-image. Use for keyframes/stills when the shot has NO reference images.",
+  "params": {
+    "prompt": [
+      [
+        "76",
+        "value"
+      ]
+    ],
+    "width": [
+      [
+        "77:68",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "77:69",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "77:73",
+        "noise_seed"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704
+  },
+  "output": "78",
+  "max_refs": 0,
+  "name": "flux2_klein_t2i"
+}

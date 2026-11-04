@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "note": "clean portrait"
+}

@@ -1,0 +1,5 @@
+Stage: VIDEO CLIP. These are {n} frames from one video clip, in order, with timestamps (see the image list). Question: ANATOMY OVER TIME.
+Step 1: describe each frame in one sentence, WITHOUT reference to the intended action (put it in `description`, one sentence per frame, numbered).
+Step 2: for each frame, count every body part on every character (heads, eyes, ears, arms, hands, fingers per hand, legs, feet, tails, wings) and put the counts in `inventory` as {"frame 1": {...}, "frame 2": {...}}.
+Step 3: compare the counts frame to frame. A part count that CHANGES between frames (a tail appears, a hand grows a finger, a second head) is a critical failure — name the frame numbers. Also flag any frame with a count that is wrong for the species, fused/melted limbs, limbs bending the wrong way.
+If a body part is too small, blurry or hidden in a frame, say "unsure" for that item and frame rather than guessing.

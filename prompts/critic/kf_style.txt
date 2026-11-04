@@ -1,0 +1,4 @@
+Stage: KEYFRAME. Judge ONLY the overall visual style of the new image (the last image) against the art direction.
+Art direction: {style}
+{style_ref_note}
+Compare palette, rendering style (photographic / painted / animated / stop-motion ...), lighting quality, lens look and level of detail. Put each in `inventory` as "aspect": "match|differs". A clearly different rendering style or palette is critical; slight drift is minor.

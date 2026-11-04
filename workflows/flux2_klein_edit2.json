@@ -1,0 +1,331 @@
+{
+ "76": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "bold_outfit_woman.jpeg"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "122": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "ComfyUI",
+   "images": [
+    "92:105",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SaveImage"
+  }
+ },
+ "121": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "handbag_white.png"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "92:101": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "_meta": {
+   "title": "KSamplerSelect"
+  }
+ },
+ "92:102": {
+  "class_type": "Flux2Scheduler",
+  "inputs": {
+   "steps": 4,
+   "width": 1280,
+   "height": 704
+  },
+  "_meta": {
+   "title": "Flux2Scheduler"
+  }
+ },
+ "92:103": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "cfg": 1,
+   "model": [
+    "92:107",
+    0
+   ],
+   "positive": [
+    "92:131",
+    0
+   ],
+   "negative": [
+    "92:129",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "CFGGuider"
+  }
+ },
+ "92:104": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "92:106",
+    0
+   ],
+   "guider": [
+    "92:103",
+    0
+   ],
+   "sampler": [
+    "92:101",
+    0
+   ],
+   "sigmas": [
+    "92:102",
+    0
+   ],
+   "latent_image": [
+    "92:113",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SamplerCustomAdvanced"
+  }
+ },
+ "92:105": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "92:104",
+    0
+   ],
+   "vae": [
+    "92:110",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecode"
+  }
+ },
+ "92:106": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 583453753589969
+  },
+  "_meta": {
+   "title": "RandomNoise"
+  }
+ },
+ "92:107": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "weight_dtype": "default",
+   "unet_name": "flux-2-klein-9b-fp8.safetensors"
+  },
+  "_meta": {
+   "title": "UNETLoader"
+  }
+ },
+ "92:108": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "type": "flux2",
+   "device": "default",
+   "clip_name": "qwen_3_8b_fp8mixed.safetensors"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "92:109": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "92:108",
+    0
+   ],
+   "text": "Let this character hold the bag with both hands"
+  },
+  "_meta": {
+   "title": "CLIP Text Encode (Positive Prompt)"
+  }
+ },
+ "92:86": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "92:109",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ConditioningZeroOut"
+  }
+ },
+ "92:113": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "batch_size": 1,
+   "width": 1280,
+   "height": 704
+  },
+  "_meta": {
+   "title": "EmptyFlux2LatentImage"
+  }
+ },
+ "92:114": {
+  "class_type": "GetImageSize",
+  "inputs": {
+   "image": [
+    "92:111",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "GetImageSize"
+  }
+ },
+ "92:127": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "92:111",
+    0
+   ],
+   "vae": [
+    "92:110",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEEncode"
+  }
+ },
+ "92:129": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "92:126",
+    0
+   ],
+   "latent": [
+    "92:130",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ReferenceLatent"
+  }
+ },
+ "92:131": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "92:128",
+    0
+   ],
+   "latent": [
+    "92:130",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ReferenceLatent"
+  }
+ },
+ "92:130": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "92:85",
+    0
+   ],
+   "vae": [
+    "92:110",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEEncode"
+  }
+ },
+ "92:110": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "full_encoder_small_decoder.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "92:128": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "92:109",
+    0
+   ],
+   "latent": [
+    "92:127",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ReferenceLatent"
+  }
+ },
+ "92:126": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "92:86",
+    0
+   ],
+   "latent": [
+    "92:127",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ReferenceLatent"
+  }
+ },
+ "92:111": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 1,
+   "image": [
+    "76",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ImageScaleToTotalPixels"
+  }
+ },
+ "92:85": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 1,
+   "image": [
+    "121",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "ImageScaleToTotalPixels"
+  }
+ }
+}

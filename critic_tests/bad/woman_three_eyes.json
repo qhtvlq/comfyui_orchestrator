@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "woman has a third eye in the middle of the forehead",
+  "item": "eye",
+  "location_hint": [
+    "forehead",
+    "center",
+    "middle",
+    "between",
+    "face"
+  ]
+}

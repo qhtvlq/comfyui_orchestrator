@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "The Bone Bus roaring down the Graveyard Road, low front shot from near the ground looking up, fog blasting outward in dynamic rings, green headlights blazing, tombstones and gnarled trees silhouetted, the full moon huge behind, deep teal-black night, cinematic, playful spooky. The bus sign must clearly read 'BONE BUS' in bold letters. The license plate should be blank or have simple, legible numbers.",
+  "shot_description": "The Bone Bus roaring down the Graveyard Road, low front shot from near the ground looking up, fog blasting outward in dynamic rings, green headlights blazing, tombstones and gnarled trees silhouetted,",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

@@ -1,0 +1,2 @@
+Look at the image and find the following: {what}
+Return JSON ONLY: {"boxes": [{"label": "short name", "bbox": [x1, y1, x2, y2]}]} where the bbox coordinates are integers from 0 to 1000 relative to the image width and height (0,0 = top-left, 1000,1000 = bottom-right) and the box tightly encloses the whole thing including any limbs, tails or accessories. Return an empty list if nothing matches.

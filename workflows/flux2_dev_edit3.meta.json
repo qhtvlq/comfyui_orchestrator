@@ -1,0 +1,92 @@
+{
+  "mode": "edit",
+  "family": "flux2_dev",
+  "description": "Flux 2 dev drawing a new image from reference image(s): keeps each character/prop/location from its reference while following the prompt (write the prompt as a scene description that names each referenced subject, e.g. 'the skeleton driver at the wheel of the black bus on a foggy road'). Slowest, highest quality.",
+  "params": {
+    "prompt": [
+      [
+        "5",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "7",
+        "width"
+      ],
+      [
+        "13",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "7",
+        "height"
+      ],
+      [
+        "13",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "14",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "13",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "11",
+        "guidance"
+      ]
+    ],
+    "ref1": [
+      [
+        "210",
+        "image"
+      ]
+    ],
+    "ref2": [
+      [
+        "220",
+        "image"
+      ]
+    ],
+    "ref3": [
+      [
+        "230",
+        "image"
+      ]
+    ]
+  },
+  "lora": {
+    "model": [
+      "1",
+      0
+    ],
+    "clip": null
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 20,
+    "guidance": 4.0
+  },
+  "min_refs": 3,
+  "max_refs": 3,
+  "output": "10",
+  "image_workflow": true,
+  "model_id": "flux2-dev-Q5_K_M",
+  "name": "flux2_dev_edit3",
+  "stage": "keyframe",
+  "kind": "image",
+  "params_note": "bindings: param -> [[node, input]]",
+  "title": "Flux.2 dev (GGUF Q5) \u2014 image edit (3 references)"
+}

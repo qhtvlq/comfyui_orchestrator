@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "The same woman from the reference image \u2014 early 30s, auburn-red chin-length bob with straight bangs, fair skin, olive green bomber jacket over a black top \u2014 standing on a rain-slicked city street at night, waist-up medium shot, facing the camera directly with a slightly skeptical raised-eyebrow expression, pink cyan and amber neon signs glowing in soft bokeh behind her, visible rain streaks, wet pavement reflecting neon light, cinematic moody street-interview look, vertical 9:16",
+  "shot_description": "The same woman from the reference image \u2014 early 30s, auburn-red chin-length bob with straight bangs, fair skin, olive green bomber jacket over a black top \u2014 standing on a rain-slicked city street at n",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

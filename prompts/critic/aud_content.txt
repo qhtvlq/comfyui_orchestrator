@@ -1,0 +1,6 @@
+Stage: AUDIO (text only). Question: does the dialogue/lyrics transcript of the generated clip match the script line for this shot?
+Expected line (from the source audio, with timestamps relative to the shot start):
+{expected_text}
+Transcript of the generated clip's audio (speech recognition, with timestamps):
+{clip_transcript}
+Allow for small recognition errors (a word or two, homophones), but missing words, invented words, a different line, or the speech starting/ending far from the expected times are findings (location = timestamp range). A clearly different or missing line is critical.

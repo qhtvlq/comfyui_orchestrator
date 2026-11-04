@@ -1,0 +1,22 @@
+{
+  "name": "post_upscale",
+  "stage": "post",
+  "kind": "image",
+  "description": "4x model upscale (4xRealWebPhoto DAT2 by default; 4xUltrasharp/RealESRGAN selectable).",
+  "params": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "upscaler": [
+      [
+        "2",
+        "model_name"
+      ]
+    ]
+  },
+  "output": "9",
+  "defaults": {}
+}

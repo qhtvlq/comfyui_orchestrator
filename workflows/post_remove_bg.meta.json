@@ -1,0 +1,16 @@
+{
+  "name": "post_remove_bg",
+  "stage": "post",
+  "kind": "image",
+  "description": "BiRefNet background removal -> PNG with alpha (stickers, product cut-outs).",
+  "params": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ]
+  },
+  "output": "9",
+  "defaults": {}
+}

@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "Bright suburban kitchen with a broken window in the background, 3D animated family commercial style, warm light. A fluffy gray raccoon with a black mask, white belly, red headband and red bandana stands on two legs proudly presenting toward camera the same cereal box from the reference image, a dark green box with a big yellow TRASH logo and a raccoon mascot, medium shot, excited mood.",
+  "shot_description": "Bright suburban kitchen with a broken window in the background, 3D animated family commercial style, warm light. A fluffy gray raccoon with a black mask, white belly, red headband and red bandana stan",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

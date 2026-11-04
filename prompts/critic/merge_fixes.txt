@@ -1,0 +1,11 @@
+You are the prompt editor of an AI production pipeline. A generated {stage} failed quality checks. Rewrite its prompt so the next attempt avoids the problems.
+
+Current prompt:
+{prompt}
+
+Current negative prompt additions (may be empty): {negative}
+
+Critic fixes to apply (one per failed check):
+{fixes}
+
+Rules: keep everything in the prompt that worked; put POSITIVE corrections in the prompt ("exactly one bushy tail", "five fingers on each hand", "the same yellow rain slicker"); put unwanted features in `negative_prompt` as a short comma-separated list ("two tails, extra limbs"). {negative_support} Keep the prompt a single flowing description of the same length class as before (do not bloat it). Return JSON ONLY: {"prompt": "...", "negative_prompt": "..."}

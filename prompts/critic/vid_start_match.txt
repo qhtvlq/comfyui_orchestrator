@@ -1,0 +1,2 @@
+Stage: VIDEO CLIP. Question: does the FIRST frame of the clip match the approved keyframe?
+Image 1 is the approved keyframe; image 2 is the first frame of the generated clip. Compare subject, pose, framing, camera angle, colors and background. Put each in `inventory` as "attribute": "match|differs". A different subject, pose, framing or color palette is critical; tiny shifts are minor.

@@ -1,0 +1,7 @@
+{
+  "checks": ["kf_technical"],
+  "defect": "a stray artist signature scribble in the bottom-right corner; the lower window also shows duplicated ghost ribcages/torsos",
+  "item": "signature",
+  "location_hint": ["signature", "corner", "bottom", "right", "watermark"],
+  "note": "originally filed in good/ as Midnight_Bon_s22; the duplicated torsos in the lower window are a second (anatomy) defect"
+}

@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "kf_anatomy",
+    "kf_technical"
+  ],
+  "prompt": "The same regal silver-grey long-haired Maine Coon cat from the reference image, thick cream-and-white ruff mane, green eyes, small pink nose, sitting on a marble windowsill inside a grand old townhouse, half-lidded judgmental stare into camera, medium close-up, rain-streaked window behind with a dusk city skyline, warm interior candlelight against cool blue dusk, photorealistic cinematic 35mm still, and one line of ivory serif text at the bottom reading exactly: If the family name is on the building, it is too new.",
+  "shot_description": "The same regal silver-grey long-haired Maine Coon cat from the reference image, thick cream-and-white ruff mane, green eyes, small pink nose, sitting on a marble windowsill inside a grand old townhous",
+  "note": "accepted pipeline output, no defect visible by eye"
+}

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "kf_anatomy"
+  ],
+  "defect": "open hand shows six upright fingers plus a thumb",
+  "item": "finger",
+  "location_hint": [
+    "hand",
+    "finger",
+    "top",
+    "palm"
+  ],
+  "note": "count verified by eye: 6 fingers + thumb"
+}

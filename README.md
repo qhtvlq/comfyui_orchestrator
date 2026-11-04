@@ -28,7 +28,7 @@ swapping (`/api/ps` → unload → `/free` → verify with `nvidia-smi`).
 
 - **Python 3.10+**
 - **Ollama** running on port 11434, with a vision-capable planner model pulled
-- **ComfyUI** running on port 8188, with its model files and the LTX 2.5 / MiniMax H3 custom nodes
+- **ComfyUI** running on port 8188, with its model files and the LTX 2.5 / MiniMax H3 custom nodes (file list: [models_to_download/](models_to_download/README.md))
 - **ffmpeg** and **ffprobe** (for example `sudo apt install ffmpeg`)
 - **A strong NVIDIA GPU** (developed on a 32 GB RTX 5090; smaller cards need smaller model variants)
 - **`config.json`**, copied from `config.example.json` with the paths changed to yours

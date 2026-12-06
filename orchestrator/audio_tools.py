@@ -77,7 +77,7 @@ def import_music(p: Project, filename: str, data: bytes) -> dict:
     if dest.exists():
         dest = d / f"{stem}_{uuid.uuid4().hex[:6]}{ext}"
     dest.write_bytes(data)
-    return {"rel": str(dest.relative_to(p.dir)), "name": Path(filename).name}
+    return {"rel": dest.relative_to(p.dir).as_posix(), "name": Path(filename).name}
 
 
 def remove_music_file(p: Project, rel: str) -> None:

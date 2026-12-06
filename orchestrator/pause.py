@@ -1,4 +1,4 @@
-"""Pause / Resume: give the GPU back, then pick up exactly where the work was.
+﻿"""Pause / Resume: give the GPU back, then pick up exactly where the work was.
 
 How it works
   * Everything that uses the GPU passes a checkpoint first: every ComfyUI render, every Qwen call, every model load, every queued job. While the app is paused a checkpoint simply waits, so the work it belongs to is suspended
@@ -66,7 +66,7 @@ class PauseControl:
     def busy_steps(self) -> list[str]:
         out = []
         if self.llm_inflight:
-            out.append("Qwen is finishing its answer")
+            out.append("LLM request is finishing")
         if self.comfy_busy:
             out.append(f"ComfyUI is finishing {self.comfy_busy} picture{'s' if self.comfy_busy != 1 else ''}")
         if self.atomic_inflight:
@@ -87,7 +87,7 @@ class PauseControl:
             if self.flag:
                 self.flag.parent.mkdir(parents=True, exist_ok=True)
                 self.flag.write_text(str(self.since))
-            self.app.log("PAUSED: finishing the current step, then unloading the models")
+            self.app.log("PAUSED: finishing current work, then releasing local GPU memory")
             self._emit()
         if now:
             await self.stop_now()
@@ -131,17 +131,18 @@ class PauseControl:
                 break
         if not self.paused:
             return
-        try:
-            await app.ollama.unload_all()
-        except Exception as e:  # noqa: BLE001
-            app.log(f"pause: unloading Ollama models failed ({e})", "warn")
+        if getattr(getattr(app, "cfg", None), "llm_provider", "ollama") == "ollama":
+            try:
+                await app.ollama.unload_all()
+            except Exception as e:  # noqa: BLE001
+                app.log(f"pause: unloading Ollama models failed ({e})", "warn")
         try:
             await app.comfy.free(True, True)
         except Exception:  # noqa: BLE001
             pass
         app.vram.phase = "idle"
         self.settled = True
-        app.log("PAUSED: the models are unloaded and the GPU is free")
+        app.log("PAUSED: active work has settled and local GPU memory is free")
         self._emit()
 
     async def resume(self) -> dict:

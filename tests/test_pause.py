@@ -165,3 +165,22 @@ def test_a_job_you_paused_blocks_the_decision_timer_from_restarting_it():
     j = jl.add("keyframes", {})
     jl.update(j["id"], status="paused")
     assert autogate._jobs_active(p) is True
+
+def test_cloud_provider_pause_does_not_unload_ollama():
+    async def go():
+        app = App()
+        app.cfg = type(
+            "Config", (),
+            {"llm_provider": "openai_compatible"}
+        )()
+
+        await app.pause.pause()
+        await app.pause._settle_task
+
+        return (
+            app.ollama.unloaded,
+            app.comfy.freed,
+            app.pause.state(),
+        )
+
+    assert run(go()) == (0, 1, "paused")

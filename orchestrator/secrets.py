@@ -1,65 +1,75 @@
-﻿"""Local API credentials stored outside config.json and source control."""
+﻿"""Local storage for provider credentials, kept separate from public app config."""
 from __future__ import annotations
 
 import json
-import os
-import tempfile
 from pathlib import Path
+from typing import Any
 
-from .config import ROOT
-
+ROOT = Path(__file__).resolve().parent.parent
 SECRETS_PATH = ROOT / ".secrets.json"
 
 
-def get_api_key() -> str:
-    """Return the configured API key, or an empty string when not configured."""
+class SecretsError(Exception):
+    """Raised when local credential storage cannot be read or written."""
+
+
+def load() -> dict[str, Any]:
+    """Load stored secrets. A missing file means no credentials are configured."""
     if not SECRETS_PATH.exists():
-        return ""
+        return {}
 
     try:
         data = json.loads(SECRETS_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"Cannot read secrets file: {exc}") from exc
+    except (OSError, json.JSONDecodeError) as e:
+        raise SecretsError(f"cannot read secrets file: {e}") from e
 
     if not isinstance(data, dict):
-        raise RuntimeError("Invalid secrets file: expected a JSON object")
+        raise SecretsError("secrets file must contain a JSON object")
 
-    value = data.get("api_key", "")
+    return data
+
+
+def save(data: dict[str, Any]) -> None:
+    """Persist secrets locally."""
+    if not isinstance(data, dict):
+        raise TypeError("secrets data must be a dictionary")
+
+    try:
+        SECRETS_PATH.write_text(
+            json.dumps(data, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except OSError as e:
+        raise SecretsError(f"cannot write secrets file: {e}") from e
+
+
+def get_api_key() -> str:
+    """Return the configured provider API key, or an empty string."""
+    value = load().get("api_key", "")
     if not isinstance(value, str):
-        raise RuntimeError("Invalid secrets file: api_key must be a string")
-
+        raise SecretsError("stored api_key must be a string")
     return value
 
 
 def set_api_key(value: str) -> None:
-    """Atomically save or replace the API key."""
+    """Set or replace the provider API key."""
     if not isinstance(value, str) or not value.strip():
         raise ValueError("API key must be a non-empty string")
 
-    SECRETS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fd, temp_name = tempfile.mkstemp(
-        prefix=".secrets-",
-        suffix=".tmp",
-        dir=SECRETS_PATH.parent,
-    )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-            json.dump({"api_key": value}, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-            f.flush()
-            os.fsync(f.fileno())
-
-        os.replace(temp_name, SECRETS_PATH)
-    finally:
-        try:
-            os.unlink(temp_name)
-        except FileNotFoundError:
-            pass
+    data = load()
+    data["api_key"] = value.strip()
+    save(data)
 
 
 def delete_api_key() -> None:
-    """Remove the local API key file."""
-    try:
-        SECRETS_PATH.unlink()
-    except FileNotFoundError:
-        pass
+    """Delete the provider API key without disturbing other stored settings."""
+    data = load()
+    data.pop("api_key", None)
+
+    if data:
+        save(data)
+    elif SECRETS_PATH.exists():
+        try:
+            SECRETS_PATH.unlink()
+        except OSError as e:
+            raise SecretsError(f"cannot delete secrets file: {e}") from e

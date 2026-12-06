@@ -6,15 +6,18 @@ import time
 import re
 import json
 import sys
+import ipaddress
+from urllib.parse import urlsplit
 from contextlib import asynccontextmanager
 from dataclasses import fields
 from pathlib import Path
 
-from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import config as config_mod
+from . import secrets as secrets_mod
 from . import media
 from .app import App
 from .pipeline import Pipeline, assemble_project, PIPE_STAGES
@@ -44,6 +47,90 @@ def create_app() -> FastAPI:
     api = FastAPI(title="ComfyUI Orchestrator", lifespan=lifespan)
     A = app_state
     api.state.orch = A  # for tests and tooling
+
+    def require_local_secret_write(request: Request):
+        """Allow credential changes only from a local client and same-origin browser."""
+        client = request.client
+        if client is None:
+            raise HTTPException(403, "local access required")
+
+        try:
+            if not ipaddress.ip_address(client.host).is_loopback:
+                raise HTTPException(403, "local access required")
+        except ValueError:
+            raise HTTPException(403, "local access required")
+
+        host_header = request.headers.get("host", "")
+        try:
+            host = urlsplit("//" + host_header)
+            hostname = host.hostname
+            host_port = host.port
+        except ValueError:
+            raise HTTPException(403, "invalid local host")
+
+        if (
+            not hostname
+            or host.username is not None
+            or host.password is not None
+            or host.path
+            or host.query
+            or host.fragment
+        ):
+            raise HTTPException(403, "invalid local host")
+
+        hostname = hostname.lower()
+        host_is_loopback = hostname == "localhost"
+        if not host_is_loopback:
+            try:
+                host_is_loopback = ipaddress.ip_address(hostname).is_loopback
+            except ValueError:
+                host_is_loopback = False
+
+        if not host_is_loopback:
+            raise HTTPException(403, "local access required")
+
+        origin = request.headers.get("origin")
+        if origin is None:
+            return
+
+        try:
+            parsed_origin = urlsplit(origin)
+            origin_host = parsed_origin.hostname
+            origin_port = parsed_origin.port
+        except ValueError:
+            raise HTTPException(403, "invalid origin")
+
+        if (
+            parsed_origin.scheme not in ("http", "https")
+            or not origin_host
+            or parsed_origin.username is not None
+            or parsed_origin.password is not None
+            or parsed_origin.path
+            or parsed_origin.query
+            or parsed_origin.fragment
+        ):
+            raise HTTPException(403, "invalid origin")
+
+        scheme = request.url.scheme
+        default_port = 443 if scheme == "https" else 80
+        request_port = host_port if host_port is not None else default_port
+        origin_default_port = 443 if parsed_origin.scheme == "https" else 80
+        actual_origin_port = (
+            origin_port if origin_port is not None else origin_default_port
+        )
+
+        def normalized_host(value):
+            try:
+                return ipaddress.ip_address(value)
+            except ValueError:
+                return value.lower()
+
+        if (
+            parsed_origin.scheme != scheme
+            or normalized_host(origin_host) != normalized_host(hostname)
+            or actual_origin_port != request_port
+        ):
+            raise HTTPException(403, "origin does not match local host")
 
     def writing_overrides(p, text: str):
         if gates.is_gated(p) and p.data.get("stage") == "intake":
@@ -113,6 +200,42 @@ def create_app() -> FastAPI:
                     raise HTTPException(400, f"bad value for {k}")
         config_mod.save(cfg)
         A.reload_config()
+        return {"ok": True}
+
+    # ------------------------------------------------------------------ local provider credentials
+    @api.get("/api/secrets/status")
+    def secrets_status():
+        try:
+            return {"configured": bool(secrets_mod.get_api_key())}
+        except secrets_mod.SecretsError:
+            raise HTTPException(500, "local credential storage error")
+
+    @api.put("/api/secrets/api-key")
+    def put_api_key(request: Request, body: dict = Body(...)):
+        require_local_secret_write(request)
+
+        value = body.get("api_key")
+        if not isinstance(value, str) or not value.strip():
+            raise HTTPException(400, "api_key must be a non-empty string")
+
+        try:
+            secrets_mod.set_api_key(value)
+        except ValueError:
+            raise HTTPException(400, "invalid api_key")
+        except secrets_mod.SecretsError:
+            raise HTTPException(500, "local credential storage error")
+
+        return {"ok": True}
+
+    @api.delete("/api/secrets/api-key")
+    def delete_api_key(request: Request):
+        require_local_secret_write(request)
+
+        try:
+            secrets_mod.delete_api_key()
+        except secrets_mod.SecretsError:
+            raise HTTPException(500, "local credential storage error")
+
         return {"ok": True}
 
     # ------------------------------------------------------------------ maintenance lease (dev tools / scripts that need the GPU)

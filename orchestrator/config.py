@@ -12,7 +12,13 @@ CONFIG_PATH = ROOT / "config.json"
 @dataclass
 class Config:
     ollama_url: str = "http://localhost:11434"
+    llm_provider: str = "ollama"       # "ollama" | "openai_compatible"
+    llm_base_url: str = ""             # OpenAI-compatible API base URL
     comfy_url: str = "http://localhost:8188"
+
+    # --- model roles ---------------------------------------------------------------
+    critic_model: str = ""             # empty = use planner_model
+    critic_ctx: int = 0                # 0 = use planner_ctx
 
     # --- models -------------------------------------------------------------------
     # Big multimodal model: chats with you, writes the script/shots, and reviews outputs.

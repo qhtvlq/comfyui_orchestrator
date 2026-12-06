@@ -20,3 +20,6 @@ critic_tests/results/
 # private TTS site-packages (see README "Text-to-speech") and your own cloned voices
 tts_site/
 voices/
+
+# private API credentials
+.secrets.json
